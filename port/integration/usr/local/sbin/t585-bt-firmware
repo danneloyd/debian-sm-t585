@@ -1,0 +1,20 @@
+from pathlib import Path
+import struct,re,os
+src=Path('/lib/firmware/qca/nvm_00230302.bin')
+a=re.search(r'public-addr ([0-9A-Fa-f:]{17})',Path('/etc/systemd/system/t585-bt-address.service').read_text())
+assert a
+addr=bytes.fromhex(a[1].replace(':',''))[::-1]
+d=src.read_bytes()
+assert d[0]==2 and int.from_bytes(d[1:4],'little')==len(d)-4 and len(addr)==6
+i=4
+while i<len(d):
+ t,l=struct.unpack_from('<HH',d,i)
+ assert t!=2
+ i+=12+l
+assert i==len(d)
+data=struct.pack('<HHII',2,6,0,0)+addr+d[4:]
+out=Path('/lib/firmware/updates/qca')/src.name
+out.parent.mkdir(parents=True,exist_ok=True)
+tmp=out.with_suffix('.tmp')
+tmp.write_bytes(b'\x02'+len(data).to_bytes(3,'little')+data)
+os.replace(tmp,out)

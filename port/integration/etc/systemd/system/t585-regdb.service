@@ -1,0 +1,13 @@
+[Unit]
+Description=Reload signed Wi-Fi database after kernel certificate initialization
+After=local-fs.target
+Before=NetworkManager.service
+ConditionPathExists=/lib/firmware/regulatory.db
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/iw reg reload
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

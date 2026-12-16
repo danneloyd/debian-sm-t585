@@ -1,0 +1,15 @@
+[Unit]
+Description=SM-T585 factory Bluetooth address
+ConditionPathExists=/sys/class/bluetooth/hci0
+Before=bluetooth.service
+After=local-fs.target
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/python3 /usr/local/sbin/t585-bt-firmware
+ExecStart=/usr/bin/python3 -c "import subprocess,sys;p=subprocess.Popen(sys.argv[1:],stdin=subprocess.PIPE);sys.exit(p.wait(timeout=5))" /usr/bin/btmgmt --index 0 public-addr FACTORY_ADDRESS
+ExecStart=/usr/bin/sleep 2
+TimeoutStartSec=10
+RemainAfterExit=yes
+StandardOutput=null
+[Install]
+WantedBy=bluetooth.service

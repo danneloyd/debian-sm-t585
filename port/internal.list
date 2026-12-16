@@ -1,0 +1,16 @@
+dir /dev 0755 0 0
+dir /bin 0755 0 0
+nod /dev/console 0600 0 0 c 5 1
+file /init /home/debian/internal-init 0755 0 0
+file /bin/busybox /home/debian/bb/usr/bin/busybox 0755 0 0
+file /root.sha256 /home/debian/power.sha256 0444 0 0
+dir /lib 0755 0 0
+dir /lib/firmware 0755 0 0
+dir /lib/firmware/ath10k 0755 0 0
+dir /lib/firmware/ath10k/QCA9377 0755 0 0
+dir /lib/firmware/ath10k/QCA9377/hw1.0 0755 0 0
+file /lib/firmware/ath10k/QCA9377/hw1.0/board.bin /home/debian/wifi/fw/usr/lib/firmware/ath10k/QCA9377/hw1.0/board.bin 0644 0 0
+file /lib/firmware/ath10k/QCA9377/hw1.0/board-2.bin /home/debian/wifi/fw/usr/lib/firmware/ath10k/QCA9377/hw1.0/board-2.bin 0644 0 0
+file /lib/firmware/ath10k/QCA9377/hw1.0/firmware-sdio-5.bin /home/debian/wifi/fw/usr/lib/firmware/ath10k/QCA9377/hw1.0/firmware-sdio-5.bin 0644 0 0
+file /lib/firmware/regulatory.db /home/debian/wifi/fw/usr/lib/firmware/regulatory.db-upstream 0644 0 0
+file /lib/firmware/regulatory.db.p7s /home/debian/wifi/fw/usr/lib/firmware/regulatory.db.p7s-upstream 0644 0 0

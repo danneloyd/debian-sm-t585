@@ -1,0 +1,9 @@
+import fcntl,struct,time,os
+with open('/dev/uinput','wb',buffering=0) as f:
+ fcntl.ioctl(f,0x40045564,5)
+ fcntl.ioctl(f,0x4004556d,1)
+ f.write(struct.pack('80sHHHHI',b'SM-T585 tablet mode',25,0x04e8,0x585,1,0)+bytes(1024))
+ fcntl.ioctl(f,0x5501)
+ time.sleep(.8)
+ f.write(struct.pack('@llHHi',0,0,5,1,1)+struct.pack('@llHHi',0,0,0,0,0))
+ while True:time.sleep(86400)

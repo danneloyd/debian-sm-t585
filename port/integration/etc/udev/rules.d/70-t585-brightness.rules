@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="14800000.dsi.0", ATTR{brightness}="80"

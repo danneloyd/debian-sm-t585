@@ -1,0 +1,3 @@
+ACTION=="add", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="GPIO Keys", ATTRS{phys}=="gpio-keys/input0", TAG+="uaccess"
+ACTION=="add", SUBSYSTEM=="i2c", KERNEL=="2-0049", TEST=="key_swap", ATTR{key_swap}="1"
+ACTION=="add", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="stmfts", RUN+="/bin/sh -c 'echo 1 > /sys/bus/i2c/devices/2-0049/key_swap'"

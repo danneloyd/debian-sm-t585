@@ -1,0 +1,11 @@
+[Unit]
+Description=Match camera frames to the GNOME display orientation
+PartOf=graphical-session.target
+ConditionUser=!@system
+ConditionPathExists=/sys/module/exynos7870_csis/parameters/display_turn
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/sbin/t585-camera-turn
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,16 @@
+[org.gnome.desktop.session]
+idle-delay=uint32 0
+[org.gnome.desktop.a11y.mouse]
+secondary-click-enabled=true
+[org.gnome.desktop.a11y.applications]
+screen-keyboard-enabled=true
+[org.gnome.settings-daemon.plugins.power]
+power-button-action='nothing'
+sleep-inactive-ac-type='nothing'
+[org.gnome.settings-daemon.peripherals.touchscreen]
+orientation-lock=false
+[org.gnome.shell.keybindings]
+toggle-overview=['XF86HomePage']
+[org.gnome.shell]
+enabled-extensions=['tablet-keys@t585.local']
+favorite-apps=['org.gnome.Nautilus.desktop','chromium.desktop','org.gnome.Software.desktop','org.gnome.Console.desktop','org.gnome.Settings.desktop']

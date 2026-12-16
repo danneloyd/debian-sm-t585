@@ -1,0 +1,1929 @@
+state.gtaxlwifi {
+	control.1 {
+		iface MIXER
+		name 'Speaker Playback Volume'
+		value.0 24
+		value.1 24
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 39'
+			dbmin -4650
+			dbmax 1200
+			dbvalue.0 -1050
+			dbvalue.1 -1050
+		}
+	}
+	control.2 {
+		iface MIXER
+		name 'Headphone Playback Volume'
+		value.0 20
+		value.1 20
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 31'
+			dbmin -825
+			dbmax 0
+			dbvalue.0 -825
+			dbvalue.1 -825
+		}
+	}
+	control.3 {
+		iface MIXER
+		name 'Mono Playback Volume'
+		value 17
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 39'
+			dbmin -4650
+			dbmax 1200
+			dbvalue.0 -2100
+		}
+	}
+	control.4 {
+		iface MIXER
+		name 'OUT Playback Volume'
+		value.0 31
+		value.1 31
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 39'
+			dbmin -4650
+			dbmax 1200
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.5 {
+		iface MIXER
+		name 'DAC1 Playback Volume'
+		value.0 175
+		value.1 175
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 175'
+			dbmin -65625
+			dbmax 0
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.6 {
+		iface MIXER
+		name 'DAC1 Playback Switch'
+		value.0 true
+		value.1 true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 2
+		}
+	}
+	control.7 {
+		iface MIXER
+		name 'DAC2 Playback Volume'
+		value.0 175
+		value.1 175
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 175'
+			dbmin -65625
+			dbmax 0
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.8 {
+		iface MIXER
+		name 'DAC2 Playback Switch'
+		value.0 true
+		value.1 true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 2
+		}
+	}
+	control.9 {
+		iface MIXER
+		name 'IN1 Boost Volume'
+		value 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 69'
+			dbmin -1200
+			dbmax 3975
+			dbvalue.0 -1200
+		}
+	}
+	control.10 {
+		iface MIXER
+		name 'IN2 Boost Volume'
+		value 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 69'
+			dbmin -1200
+			dbmax 3975
+			dbvalue.0 -1200
+		}
+	}
+	control.11 {
+		iface MIXER
+		name 'IN3 Boost Volume'
+		value 45
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 69'
+			dbmin -1200
+			dbmax 3975
+			dbvalue.0 2175
+		}
+	}
+	control.12 {
+		iface MIXER
+		name 'IN4 Boost Volume'
+		value 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 69'
+			dbmin -1200
+			dbmax 3975
+			dbvalue.0 -1200
+		}
+	}
+	control.13 {
+		iface MIXER
+		name 'IN Capture Volume'
+		value.0 23
+		value.1 23
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 31'
+			dbmin -3450
+			dbmax 1200
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.14 {
+		iface MIXER
+		name 'STO1 ADC Capture Switch'
+		value.0 false
+		value.1 false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 2
+		}
+	}
+	control.15 {
+		iface MIXER
+		name 'STO1 ADC Capture Volume'
+		value.0 47
+		value.1 47
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 127'
+			dbmin -17625
+			dbmax 30000
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.16 {
+		iface MIXER
+		name 'Mono ADC Capture Switch'
+		value.0 false
+		value.1 false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 2
+		}
+	}
+	control.17 {
+		iface MIXER
+		name 'Mono ADC Capture Volume'
+		value.0 47
+		value.1 47
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 127'
+			dbmin -17625
+			dbmax 30000
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.18 {
+		iface MIXER
+		name 'STO2 ADC Capture Switch'
+		value.0 true
+		value.1 true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 2
+		}
+	}
+	control.19 {
+		iface MIXER
+		name 'STO2 ADC Capture Volume'
+		value.0 47
+		value.1 47
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 127'
+			dbmin -17625
+			dbmax 30000
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.20 {
+		iface MIXER
+		name 'STO1 ADC Boost Gain Volume'
+		value.0 0
+		value.1 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 3'
+			dbmin 0
+			dbmax 3600
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.21 {
+		iface MIXER
+		name 'Mono ADC Boost Gain Volume'
+		value.0 0
+		value.1 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 3'
+			dbmin 0
+			dbmax 3600
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.22 {
+		iface MIXER
+		name 'STO2 ADC Boost Gain Volume'
+		value.0 0
+		value.1 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 2
+			range '0 - 3'
+			dbmin 0
+			dbmax 3600
+			dbvalue.0 0
+			dbvalue.1 0
+		}
+	}
+	control.23 {
+		iface MIXER
+		name 'DAC IF1 DAC1 L Data Switch'
+		value 0
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 7'
+		}
+	}
+	control.24 {
+		iface MIXER
+		name 'DAC IF1 DAC1 R Data Switch'
+		value 1
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 7'
+		}
+	}
+	control.25 {
+		iface MIXER
+		name 'DAC IF1 DAC2 L Data Switch'
+		value 2
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 7'
+		}
+	}
+	control.26 {
+		iface MIXER
+		name 'DAC IF1 DAC2 R Data Switch'
+		value 3
+		comment {
+			access 'read write'
+			type INTEGER
+			count 1
+			range '0 - 7'
+		}
+	}
+	control.27 {
+		iface MIXER
+		name 'SPK Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.28 {
+		iface MIXER
+		name 'HP Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.29 {
+		iface MIXER
+		name 'RCV Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.30 {
+		iface MIXER
+		name 'Main Mic Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.31 {
+		iface MIXER
+		name 'Headset Mic Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.32 {
+		iface CARD
+		name 'HP Jack'
+		value false
+		comment {
+			access read
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.33 {
+		iface CARD
+		name 'SPK Jack'
+		value false
+		comment {
+			access read
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.34 {
+		iface CARD
+		name 'Headset Mic Jack'
+		value false
+		comment {
+			access read
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.35 {
+		iface MIXER
+		name 'RECMIX1L SPKVOLL Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.36 {
+		iface MIXER
+		name 'RECMIX1L INL Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.37 {
+		iface MIXER
+		name 'RECMIX1L BST4 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.38 {
+		iface MIXER
+		name 'RECMIX1L BST3 Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.39 {
+		iface MIXER
+		name 'RECMIX1L BST2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.40 {
+		iface MIXER
+		name 'RECMIX1L BST1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.41 {
+		iface MIXER
+		name 'RECMIX1R HPOVOLR Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.42 {
+		iface MIXER
+		name 'RECMIX1R INR Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.43 {
+		iface MIXER
+		name 'RECMIX1R BST4 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.44 {
+		iface MIXER
+		name 'RECMIX1R BST3 Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.45 {
+		iface MIXER
+		name 'RECMIX1R BST2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.46 {
+		iface MIXER
+		name 'RECMIX1R BST1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.47 {
+		iface MIXER
+		name 'RECMIX2L SPKVOLL Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.48 {
+		iface MIXER
+		name 'RECMIX2L OUTVOLL Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.49 {
+		iface MIXER
+		name 'RECMIX2L BST4 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.50 {
+		iface MIXER
+		name 'RECMIX2L BST3 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.51 {
+		iface MIXER
+		name 'RECMIX2L BST2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.52 {
+		iface MIXER
+		name 'RECMIX2L BST1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.53 {
+		iface MIXER
+		name 'RECMIX2R MONOVOL Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.54 {
+		iface MIXER
+		name 'RECMIX2R OUTVOLR Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.55 {
+		iface MIXER
+		name 'RECMIX2R BST4 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.56 {
+		iface MIXER
+		name 'RECMIX2R BST3 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.57 {
+		iface MIXER
+		name 'RECMIX2R BST2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.58 {
+		iface MIXER
+		name 'RECMIX2R BST1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.59 {
+		iface MIXER
+		name 'Stereo1 DMIC Source'
+		value DMIC1
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 DMIC1
+			item.1 DMIC2
+		}
+	}
+	control.60 {
+		iface MIXER
+		name 'Stereo1 ADC1 Source'
+		value ADC
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'DAC MIX'
+			item.1 ADC
+		}
+	}
+	control.61 {
+		iface MIXER
+		name 'Stereo1 ADC2 Source'
+		value 'DAC MIX'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'DAC MIX'
+			item.1 DMIC
+		}
+	}
+	control.62 {
+		iface MIXER
+		name 'Stereo1 ADC Source'
+		value ADC1
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 ADC1
+			item.1 ADC2
+		}
+	}
+	control.63 {
+		iface MIXER
+		name 'Mono ADC L2 Mux'
+		value DMIC
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'Mono DAC MIXL'
+			item.1 DMIC
+		}
+	}
+	control.64 {
+		iface MIXER
+		name 'Mono ADC R2 Mux'
+		value DMIC
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'Mono DAC MIXR'
+			item.1 DMIC
+		}
+	}
+	control.65 {
+		iface MIXER
+		name 'Mono ADC L1 Mux'
+		value ADC
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'Mono DAC MIXL'
+			item.1 ADC
+		}
+	}
+	control.66 {
+		iface MIXER
+		name 'Mono ADC R1 Mux'
+		value ADC
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'Mono DAC MIXR'
+			item.1 ADC
+		}
+	}
+	control.67 {
+		iface MIXER
+		name 'Mono DMIC L Mux'
+		value 'DMIC1 L'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'DMIC1 L'
+			item.1 'DMIC2 L'
+		}
+	}
+	control.68 {
+		iface MIXER
+		name 'Mono DMIC R Mux'
+		value 'DMIC1 R'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'DMIC1 R'
+			item.1 'DMIC2 R'
+		}
+	}
+	control.69 {
+		iface MIXER
+		name 'Mono ADC L Mux'
+		value 'ADC1 L'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'ADC1 L'
+			item.1 'ADC1 R'
+			item.2 'ADC2 L'
+			item.3 'ADC2 R'
+		}
+	}
+	control.70 {
+		iface MIXER
+		name 'Mono ADC R Mux'
+		value 'ADC1 L'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'ADC1 L'
+			item.1 'ADC1 R'
+			item.2 'ADC2 L'
+			item.3 'ADC2 R'
+		}
+	}
+	control.71 {
+		iface MIXER
+		name 'Stereo1 ADC MIXL ADC1 Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.72 {
+		iface MIXER
+		name 'Stereo1 ADC MIXL ADC2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.73 {
+		iface MIXER
+		name 'Stereo1 ADC MIXR ADC1 Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.74 {
+		iface MIXER
+		name 'Stereo1 ADC MIXR ADC2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.75 {
+		iface MIXER
+		name 'Mono ADC MIXL ADC1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.76 {
+		iface MIXER
+		name 'Mono ADC MIXL ADC2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.77 {
+		iface MIXER
+		name 'Mono ADC MIXR ADC1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.78 {
+		iface MIXER
+		name 'Mono ADC MIXR ADC2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.79 {
+		iface MIXER
+		name 'TDM Data Mux'
+		value AD1:AD2:DAC:NUL
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 AD1:AD2:DAC:NUL
+			item.1 AD1:AD2:NUL:DAC
+			item.2 AD1:DAC:AD2:NUL
+			item.3 AD1:DAC:NUL:AD2
+			item.4 AD1:NUL:DAC:AD2
+			item.5 AD1:NUL:AD2:DAC
+			item.6 AD2:AD1:DAC:NUL
+			item.7 AD2:AD1:NUL:DAC
+			item.8 AD2:DAC:AD1:NUL
+			item.9 AD2:DAC:NUL:AD1
+			item.10 AD2:NUL:DAC:AD1
+			item.11 AD1:NUL:AD1:DAC
+			item.12 DAC:AD1:AD2:NUL
+			item.13 DAC:AD1:NUL:AD2
+			item.14 DAC:AD2:AD1:NUL
+			item.15 DAC:AD2:NUL:AD1
+			item.16 DAC:NUL:DAC:AD2
+			item.17 DAC:NUL:AD2:DAC
+			item.18 NUL:AD1:AD2:DAC
+			item.19 NUL:AD1:DAC:AD2
+			item.20 NUL:AD2:AD1:DAC
+			item.21 NUL:AD2:DAC:AD1
+			item.22 NUL:DAC:DAC:AD2
+			item.23 NUL:DAC:AD2:DAC
+		}
+	}
+	control.80 {
+		iface MIXER
+		name 'IF2 ADC Mux'
+		value IF_ADC2
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 IF_ADC1
+			item.1 IF_ADC2
+			item.2 DAC_REF
+			item.3 IF_ADC3
+		}
+	}
+	control.81 {
+		iface MIXER
+		name 'IF3 ADC Mux'
+		value DAC_REF
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 IF_ADC1
+			item.1 IF_ADC2
+			item.2 DAC_REF
+			item.3 Stereo2_ADC_L/R
+		}
+	}
+	control.82 {
+		iface MIXER
+		name 'IF1 01 ADC Swap Mux'
+		value L/R
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 L/R
+			item.1 R/L
+			item.2 L/L
+			item.3 R/R
+		}
+	}
+	control.83 {
+		iface MIXER
+		name 'IF1 23 ADC Swap Mux'
+		value L/R
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 L/R
+			item.1 R/L
+			item.2 L/L
+			item.3 R/R
+		}
+	}
+	control.84 {
+		iface MIXER
+		name 'IF1 45 ADC Swap Mux'
+		value L/R
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 L/R
+			item.1 R/L
+			item.2 L/L
+			item.3 R/R
+		}
+	}
+	control.85 {
+		iface MIXER
+		name 'IF1 67 ADC Swap Mux'
+		value L/R
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 L/R
+			item.1 R/L
+			item.2 L/L
+			item.3 R/R
+		}
+	}
+	control.86 {
+		iface MIXER
+		name 'IF2 DAC Swap Mux'
+		value L/R
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 L/R
+			item.1 R/L
+			item.2 L/L
+			item.3 R/R
+		}
+	}
+	control.87 {
+		iface MIXER
+		name 'IF2 ADC Swap Mux'
+		value L/R
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 L/R
+			item.1 R/L
+			item.2 L/L
+			item.3 R/R
+		}
+	}
+	control.88 {
+		iface MIXER
+		name 'IF3 DAC Swap Mux'
+		value L/R
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 L/R
+			item.1 R/L
+			item.2 L/L
+			item.3 R/R
+		}
+	}
+	control.89 {
+		iface MIXER
+		name 'IF3 ADC Swap Mux'
+		value L/R
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 L/R
+			item.1 R/L
+			item.2 L/L
+			item.3 R/R
+		}
+	}
+	control.90 {
+		iface MIXER
+		name 'DAC1 MIXL Stereo ADC Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.91 {
+		iface MIXER
+		name 'DAC1 MIXL DAC1 Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.92 {
+		iface MIXER
+		name 'DAC1 MIXR Stereo ADC Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.93 {
+		iface MIXER
+		name 'DAC1 MIXR DAC1 Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.94 {
+		iface MIXER
+		name 'DAC L1 Mux'
+		value 'IF1 DAC1'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'IF1 DAC1'
+			item.1 'IF2 DAC'
+			item.2 'IF3 DAC'
+		}
+	}
+	control.95 {
+		iface MIXER
+		name 'DAC R1 Mux'
+		value 'IF1 DAC1'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'IF1 DAC1'
+			item.1 'IF2 DAC'
+			item.2 'IF3 DAC'
+		}
+	}
+	control.96 {
+		iface MIXER
+		name 'DAC L2 Mux'
+		value 'IF2 DAC'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'IF1 DAC2'
+			item.1 'IF2 DAC'
+			item.2 'IF3 DAC'
+			item.3 'Mono ADC MIX'
+		}
+	}
+	control.97 {
+		iface MIXER
+		name 'DAC R2 Mux'
+		value 'IF2 DAC'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'IF1 DAC2'
+			item.1 'IF2 DAC'
+			item.2 'IF3 DAC'
+			item.3 'Mono ADC MIX'
+		}
+	}
+	control.98 {
+		iface MIXER
+		name 'DAC L1 Source'
+		value 'Stereo DAC Mixer'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 DAC
+			item.1 'Stereo DAC Mixer'
+		}
+	}
+	control.99 {
+		iface MIXER
+		name 'DAC R1 Source'
+		value 'Stereo DAC Mixer'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 DAC
+			item.1 'Stereo DAC Mixer'
+		}
+	}
+	control.100 {
+		iface MIXER
+		name 'DAC L2 Source'
+		value 'Stereo DAC Mixer'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'Stereo DAC Mixer'
+			item.1 'Mono DAC Mixer'
+		}
+	}
+	control.101 {
+		iface MIXER
+		name 'DAC R2 Source'
+		value 'Stereo DAC Mixer'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'Stereo DAC Mixer'
+			item.1 'Mono DAC Mixer'
+		}
+	}
+	control.102 {
+		iface MIXER
+		name 'Stereo DAC MIXL DAC L1 Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.103 {
+		iface MIXER
+		name 'Stereo DAC MIXL DAC R1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.104 {
+		iface MIXER
+		name 'Stereo DAC MIXL DAC L2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.105 {
+		iface MIXER
+		name 'Stereo DAC MIXL DAC R2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.106 {
+		iface MIXER
+		name 'Stereo DAC MIXR DAC L1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.107 {
+		iface MIXER
+		name 'Stereo DAC MIXR DAC R1 Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.108 {
+		iface MIXER
+		name 'Stereo DAC MIXR DAC L2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.109 {
+		iface MIXER
+		name 'Stereo DAC MIXR DAC R2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.110 {
+		iface MIXER
+		name 'Mono DAC MIXL DAC L1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.111 {
+		iface MIXER
+		name 'Mono DAC MIXL DAC R1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.112 {
+		iface MIXER
+		name 'Mono DAC MIXL DAC L2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.113 {
+		iface MIXER
+		name 'Mono DAC MIXL DAC R2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.114 {
+		iface MIXER
+		name 'Mono DAC MIXR DAC L1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.115 {
+		iface MIXER
+		name 'Mono DAC MIXR DAC R1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.116 {
+		iface MIXER
+		name 'Mono DAC MIXR DAC L2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.117 {
+		iface MIXER
+		name 'Mono DAC MIXR DAC R2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.118 {
+		iface MIXER
+		name 'DAC MIXL'
+		value 'Stereo DAC Mixer'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'Stereo DAC Mixer'
+			item.1 'Mono DAC Mixer'
+		}
+	}
+	control.119 {
+		iface MIXER
+		name 'DAC MIXR'
+		value 'Stereo DAC Mixer'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'Stereo DAC Mixer'
+			item.1 'Mono DAC Mixer'
+		}
+	}
+	control.120 {
+		iface MIXER
+		name 'SPK MIXL DAC L2 Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.121 {
+		iface MIXER
+		name 'SPK MIXL BST1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.122 {
+		iface MIXER
+		name 'SPK MIXL INL Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.123 {
+		iface MIXER
+		name 'SPK MIXL INR Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.124 {
+		iface MIXER
+		name 'SPK MIXL BST3 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.125 {
+		iface MIXER
+		name 'SPK MIXR DAC R2 Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.126 {
+		iface MIXER
+		name 'SPK MIXR BST4 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.127 {
+		iface MIXER
+		name 'SPK MIXR INL Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.128 {
+		iface MIXER
+		name 'SPK MIXR INR Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.129 {
+		iface MIXER
+		name 'SPK MIXR BST3 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.130 {
+		iface MIXER
+		name 'MONOVOL MIX DAC L2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.131 {
+		iface MIXER
+		name 'MONOVOL MIX DAC R2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.132 {
+		iface MIXER
+		name 'MONOVOL MIX BST1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.133 {
+		iface MIXER
+		name 'MONOVOL MIX BST2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.134 {
+		iface MIXER
+		name 'MONOVOL MIX BST3 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.135 {
+		iface MIXER
+		name 'OUT MIXL DAC L2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.136 {
+		iface MIXER
+		name 'OUT MIXL INL Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.137 {
+		iface MIXER
+		name 'OUT MIXL BST1 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.138 {
+		iface MIXER
+		name 'OUT MIXL BST2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.139 {
+		iface MIXER
+		name 'OUT MIXL BST3 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.140 {
+		iface MIXER
+		name 'OUT MIXR DAC R2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.141 {
+		iface MIXER
+		name 'OUT MIXR INR Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.142 {
+		iface MIXER
+		name 'OUT MIXR BST2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.143 {
+		iface MIXER
+		name 'OUT MIXR BST3 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.144 {
+		iface MIXER
+		name 'OUT MIXR BST4 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.145 {
+		iface MIXER
+		name 'SPKVOL L Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.146 {
+		iface MIXER
+		name 'SPKVOL R Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.147 {
+		iface MIXER
+		name 'MONOVOL Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.148 {
+		iface MIXER
+		name 'OUTVOL L Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.149 {
+		iface MIXER
+		name 'OUTVOL R Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.150 {
+		iface MIXER
+		name 'SPO L MIX DAC L2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.151 {
+		iface MIXER
+		name 'SPO L MIX SPKVOL L Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.152 {
+		iface MIXER
+		name 'SPO R MIX DAC R2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.153 {
+		iface MIXER
+		name 'SPO R MIX SPKVOL R Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.154 {
+		iface MIXER
+		name 'Mono MIX DAC L2 Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.155 {
+		iface MIXER
+		name 'Mono MIX MONOVOL Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.156 {
+		iface MIXER
+		name 'LOUT L MIX DAC L2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.157 {
+		iface MIXER
+		name 'LOUT L MIX OUTVOL L Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.158 {
+		iface MIXER
+		name 'LOUT R MIX DAC R2 Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.159 {
+		iface MIXER
+		name 'LOUT R MIX OUTVOL R Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.160 {
+		iface MIXER
+		name 'SPO Playback Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.161 {
+		iface MIXER
+		name 'Mono Playback Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.162 {
+		iface MIXER
+		name 'HPO L Playback Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.163 {
+		iface MIXER
+		name 'HPO R Playback Switch'
+		value true
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.164 {
+		iface MIXER
+		name 'LOUT L Playback Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.165 {
+		iface MIXER
+		name 'LOUT R Playback Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.166 {
+		iface MIXER
+		name 'PDM L Playback Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.167 {
+		iface MIXER
+		name 'PDM R Playback Switch'
+		value false
+		comment {
+			access 'read write'
+			type BOOLEAN
+			count 1
+		}
+	}
+	control.168 {
+		iface MIXER
+		name 'PDM L Mux'
+		value 'Mono DAC'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'Mono DAC'
+			item.1 'Stereo DAC'
+		}
+	}
+	control.169 {
+		iface MIXER
+		name 'PDM R Mux'
+		value 'Mono DAC'
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 'Mono DAC'
+			item.1 'Stereo DAC'
+		}
+	}
+	control.170 {
+		iface MIXER
+		name 'SPDIF Mux'
+		value IF1_DAC1
+		comment {
+			access 'read write'
+			type ENUMERATED
+			count 1
+			item.0 IF1_DAC1
+			item.1 IF1_DAC2
+			item.2 IF2_DAC
+			item.3 IF3_DAC
+		}
+	}
+}

@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="iio", ATTR{name}=="cm3323", ATTR{integration_time}="0.16"

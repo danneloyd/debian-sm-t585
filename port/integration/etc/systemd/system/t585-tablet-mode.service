@@ -1,0 +1,14 @@
+[Unit]
+Description=Report permanent tablet mode on Galaxy Tab A
+ConditionPathExists=/dev/uinput
+After=systemd-udev-trigger.service
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/sbin/t585-tablet-mode
+Restart=on-failure
+DevicePolicy=closed
+DeviceAllow=/dev/uinput rw
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+[Install]
+WantedBy=multi-user.target

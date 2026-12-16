@@ -1,0 +1,12 @@
+[Unit]
+ConditionUser=!@system
+Description=Galaxy Tab power key and charging lock
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+ConditionPathExists=/dev/input/by-path/platform-gpio-keys-event
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/sbin/t585-power-key
+Restart=on-failure
+RestartSec=3
+[Install]
+WantedBy=graphical-session.target

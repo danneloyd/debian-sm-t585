@@ -1,0 +1,24 @@
+#!/usr/bin/python3
+import fcntl, os, socket, signal, time
+from pathlib import Path
+node=Path('/dev/input/by-path/platform-gpio-keys-event').resolve(strict=True)
+if Path('/sys/class/input',node.name,'device/name').read_text().strip()!='GPIO Keys':
+    raise SystemExit('unexpected input device')
+with node.open('rb', buffering=0) as fd:
+    def pressed():
+        keys=bytearray(96)
+        fcntl.ioctl(fd,0x80604518,keys)
+        return any(keys)
+    def wait_release():
+        for _ in range(50):
+            if not pressed(): return True
+            time.sleep(.02)
+        return False
+    if not wait_release(): raise SystemExit('key held')
+    signal.pthread_sigmask(signal.SIG_BLOCK,{signal.SIGTERM})
+    fcntl.ioctl(fd,0x40044590,1)
+    with socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM) as s:
+        s.sendto(b'READY=1',os.environ['NOTIFY_SOCKET'])
+    signal.sigtimedwait({signal.SIGTERM},60)
+    time.sleep(.28)
+    wait_release()

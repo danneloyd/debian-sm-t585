@@ -1,0 +1,12 @@
+[org.gnome.desktop.input-sources]
+sources=[('xkb','us'),('xkb','ru')]
+xkb-options=['grp:alt_shift_toggle']
+[org.gnome.desktop.interface]
+show-battery-percentage=true
+[org.gnome.settings-daemon.plugins.power]
+ambient-enabled=false
+sleep-inactive-ac-type='nothing'
+[org.gnome.desktop.session]
+idle-delay=uint32 60
+[org.gnome.shell]
+favorite-apps=['org.gnome.Nautilus.desktop','org.gnome.Console.desktop','org.gnome.Settings.desktop']

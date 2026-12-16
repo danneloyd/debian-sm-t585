@@ -1,0 +1,20 @@
+#!/usr/bin/python3
+from gi.repository import Gio, GLib
+from pathlib import Path
+path=Path("/sys/module/exynos7870_csis/parameters/display_turn")
+name="org.gnome.Mutter.DisplayConfig"
+bus=Gio.bus_get_sync(Gio.BusType.SESSION,None)
+def sync(*args):
+ try:
+  result=bus.call_sync(name,"/org/gnome/Mutter/DisplayConfig",name,"GetCurrentState",None,None,0,3000,None)
+  for m in result.unpack()[2]:
+   if any(x[0].startswith("DSI-") for x in m[5]):
+    path.write_text(str((m[3]-3)%4))
+    return False
+ except GLib.Error:
+  GLib.timeout_add_seconds(3,sync)
+ return False
+bus.signal_subscribe(name,name,"MonitorsChanged",None,None,0,sync)
+sync()
+GLib.MainLoop().run()
+

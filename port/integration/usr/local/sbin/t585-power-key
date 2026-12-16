@@ -1,0 +1,34 @@
+#!/usr/bin/python3
+import time,struct,subprocess
+from pathlib import Path
+from gi.repository import Gio, GLib
+key=struct.Struct('@llHHi')
+dc='org.gnome.Mutter.DisplayConfig'
+bus=Gio.bus_get_sync(Gio.BusType.SESSION,None)
+def call(name,path,iface,method,args=None):
+ return bus.call_sync(name,path,iface,method,args,None,0,3500,None)
+def display(value=None):
+ p='/org/gnome/Mutter/DisplayConfig'
+ i='org.freedesktop.DBus.Properties'
+ if value is None:
+  return call(dc,p,i,'Get',GLib.Variant('(ss)',(dc,'PowerSaveMode'))).unpack()[0]
+ call(dc,p,i,'Set',GLib.Variant('(ssv)',(dc,'PowerSaveMode',GLib.Variant('i',value))))
+last=-10
+with open('/dev/input/by-path/platform-gpio-keys-event','rb',buffering=0) as f:
+ while True:
+  _,_,kind,code,value=key.unpack(f.read(key.size))
+  if (kind,code,value)==(1,172,1):
+   if display()>0: display(0)
+   continue
+  if (kind,code,value)!=(1,116,1) or time.monotonic()-last<0.7:continue
+  last=time.monotonic()
+  if display()>0:
+   display(0)
+  elif Path('/sys/class/power_supply/sm5703-charger/online').read_text().strip()=='1':
+   call('org.gnome.ScreenSaver','/org/gnome/ScreenSaver','org.gnome.ScreenSaver','Lock')
+   time.sleep(.45)
+   display(3)
+  else:
+   subprocess.run(['systemctl','suspend'])
+   last=time.monotonic()
+

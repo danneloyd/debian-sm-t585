@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep the wake key from triggering a second suspend
+Before=systemd-suspend.service
+StopWhenUnneeded=yes
+
+[Service]
+Type=notify
+ExecStart=/usr/local/sbin/t585-wake-key
+TimeoutStartSec=4
+TimeoutStopSec=3
+
+[Install]
+WantedBy=systemd-suspend.service
