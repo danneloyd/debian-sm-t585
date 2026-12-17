@@ -64,9 +64,6 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 | Deep sleep | 🔴 Unavailable |
 | Restart and shutdown | 🟢 Working |
 
-Both cameras support rotation. Rear autofocus was tested with nearby text and distant objects. Apps may mirror their own preview.
-
-**Partial support** · Chromium uses software video decoding. A PC USB port may supply less power than the tablet needs. Charging pauses during light sleep. Use the power button while plugged in to blank the screen and keep charging.
 
 </details>
 
