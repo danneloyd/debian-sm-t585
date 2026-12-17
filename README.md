@@ -10,7 +10,7 @@
 
 Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 
-**Beta 1** · Tested on the **SM-T585 rev06, 16 GB**. LTE and GPS are planned for later.
+**Beta 1** · Tested on the **SM-T585 rev06, 16 GB**.
 
 <details>
 <summary><strong>Test device and software versions</strong></summary>
