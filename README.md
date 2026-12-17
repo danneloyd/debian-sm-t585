@@ -104,3 +104,85 @@ Results include development tests and the clean Beta 1 install on one tablet. Ha
 
 ```sh
 python install.py --erase-userdata
+```
+
+If `python` is not found, replace it with `py -3` on Windows or `python3` on Linux.
+
+**Keep USB connected** after **64 /64**. Verification can take several minutes. Wait for **Installed and verified**, then tap **Reboot → System** in TWRP. Follow the GNOME setup wizard to create your account.
+
+If installation fails, stay in TWRP and save the error message. See [troubleshooting](https://github.com/danneloyd/debian-sm-t585#troubleshooting).
+
+### Troubleshooting
+
+<details>
+<summary><strong>Python, ADB and installation errors</strong></summary>
+
+- **Python not found** — Try `py -3` on Windows or `python3` on Linux in place of `python`.
+- **ADB not found** — On Windows, check that `adb.exe` and its DLLs are next to `install.py`. On Linux, check your PATH and reopen the terminal.
+- **Tablet not detected** — In Windows PowerShell, run `.\adb.exe devices` from the installer folder. On Linux, run `adb devices`. Look for a single device in `recovery` state. Check TWRP, the cable and USB drivers.
+- **Installation stopped** — Stay in TWRP and save the error message. Check the connection and verify the download. Never bypass a model or partition check.
+
+</details>
+
+<details>
+<summary><strong>Verify the download before installing</strong></summary>
+
+Compare the ZIP with the [published SHA-256](SM-T585-Debian13-GNOME-Beta1.zip.sha256). On Linux, save the checksum file alongside the ZIP first.
+
+**Windows PowerShell**
+
+```powershell
+Get-FileHash .\SM-T585-Debian13-GNOME-Beta1.zip -Algorithm SHA256
+```
+
+**Linux**
+
+```sh
+sha256sum -c SM-T585-Debian13-GNOME-Beta1.zip.sha256
+```
+
+To check the extracted files without connecting the tablet, run `python install.py --check`. Expect **Image verified**. The installation command already performs this check.
+
+</details>
+
+### Using Debian
+
+<details>
+<summary><strong>First boot, buttons and charging</strong></summary>
+
+| Control | Action |
+|---|---|
+| Home | Show Overview or wake a blank screen |
+| Left capacitive key | Show or hide the on-screen keyboard |
+| Right capacitive key | Back in supported apps |
+| Power on battery | Enter light sleep |
+| Power while plugged in | Lock and blank the screen while charging continues |
+
+**Charging tip** · Press Power while plugged in to turn off the screen and keep charging. Choosing **Suspend** pauses charging.
+
+</details>
+
+<details>
+<summary><strong>Updates and kernel compatibility</strong></summary>
+
+Use Debian updates for apps. Keep the supplied kernel and boot files together. Replacing only the kernel can prevent the tablet from starting. See the [build notes](SOURCES.md) and [package list](packages.tsv).
+
+</details>
+
+## Credits and sources
+
+| Project | Role in this port |
+|---|---|
+| [Debian 13 (Trixie)](https://www.debian.org/releases/trixie/) and [GNOME](https://www.gnome.org/) | ARM64 userspace, Wayland desktop, GDM, Initial Setup and applications. Exact versions are in [packages.tsv](packages.tsv). |
+| [Alessandro Fontana's linux-exynos7870](https://github.com/alessandro-fontana/linux-exynos7870/tree/405038d55f42f9389d614bd2060851ac3561141e) | Linux 7.3.8 base and Galaxy Tab A hardware support. Commit `405038d55f42f9389d614bd2060851ac3561141e`. |
+| [Exynos7870 mainline U-Boot](https://gitlab.com/exynos7870-mainline/u-boot/-/tree/7995bf8dea2d5b3eb7fcb836636f4773924ec35d) | Bootloader base. Commit `7995bf8dea2d5b3eb7fcb836636f4773924ec35d`. |
+| [Ezmanw / Mobian-T580](https://github.com/Ezmanw/Mobian-T580/tree/370d2ca1aeaef0e44145ff7a304579df50b7e799) | Reference for the Wi-Fi model, board bring-up and boot flow. Its partition instructions do not apply to this port. |
+| [followmsi / Samsung Exynos7870 kernel](https://github.com/followmsi/android_kernel_samsung_exynos7870/tree/cf2c45365dd90d5c535b235a188856685027e1f8/arch/arm64/boot/dts) | Samsung downstream board references, including European LTE hardware. |
+| [Debian firmware-atheros](https://packages.debian.org/trixie/firmware-atheros) and [wireless-regdb](https://packages.debian.org/trixie/wireless-regdb) | QCA9377 Wi-Fi, Bluetooth firmware and wireless regulatory data. See [firmware notices](port/firmware-atheros.copyright). |
+
+Thanks to everyone who made this independent port possible.
+
+[Build notes and source archives](SOURCES.md)
+
+[Debian Open Use Logo](https://www.debian.org/logos/) © 1999 Software in the Public Interest, Inc. · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+````[cite: 1]
