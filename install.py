@@ -17,7 +17,7 @@ def sha(p):
  return hashlib.sha256(p.read_bytes()).hexdigest()
 files=[D/("part%02d.gz"%i) for i in range(64)]
 checks={n:h for h,n in (s.split() for s in (D/"SHA256SUMS").read_text().splitlines())}
-for p in [*files,D/"BOOT.img",D/"root.sha256",D/"packages.tsv",D/"linux-image-t585_7.3.8-5_arm64.deb"]:
+for p in [*files,D/"BOOT.img",D/"root.sha256",D/"packages.tsv",D/"linux-image-t585_7.3.8-6_arm64.deb"]:
  require(sha(p)==checks[p.name],"Checksum mismatch: "+p.name)
 h=hashlib.sha256()
 for p in files:
@@ -71,7 +71,7 @@ sh("test -f /tmp/T585root/boot/tab1.dtb && test -f /tmp/T585root/boot/gmem.efi")
 if sh("if test -f /tmp/T585.bt; then echo yes; fi")=="yes":
  sh("sed s/FACTORY_ADDRESS/$(cat /tmp/T585.bt)/ /tmp/T585root/usr/share/t585/bt.service >/tmp/T585root/"+bt+" && mkdir -p /tmp/T585root/etc/systemd/system/bluetooth.service.wants && ln -sf ../t585-bt-address.service /tmp/T585root/etc/systemd/system/bluetooth.service.wants/t585-bt-address.service")
 sh("test -s /tmp/T585root/"+bt+" && test -x /tmp/T585root/usr/libexec/gnome-initial-setup && test -f /tmp/T585root/usr/local/sbin/t585-bt-firmware")
-for name,expected in [("gmem.efi","841df36c3327b3ad6a92ed2b986accbf0ab0bc0dd58f747fe172351d2bb810bb"),("tab1.dtb","9838d0e360ab8e5a9f715e493518e357321da294cbeec4c994b44a4f34f9365d")]:
+for name,expected in [("gmem.efi","845bef29489562c23c66cac506d2b3dbf7b650189844acdac2b846e0193eefe6"),("tab1.dtb","9838d0e360ab8e5a9f715e493518e357321da294cbeec4c994b44a4f34f9365d")]:
  require(sh("sha256sum /tmp/T585root/boot/"+name).split()[0]==expected,"Kernel or DTB mismatch")
 sh("sync && umount /tmp/T585root")
 print("Installing BOOT.",flush=True)

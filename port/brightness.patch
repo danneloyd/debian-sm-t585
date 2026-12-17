@@ -1,0 +1,87 @@
+--- a/plugins/power/gsd-power-manager.c
++++ b/plugins/power/gsd-power-manager.c
+@@ -2558,6 +2558,19 @@
+         manager->user_active_id = 0;
+ }
+ 
++/* CM3323 clear channel at 160 ms. Interpolate through the measured
++ * room-light reference and reserve display headroom for daylight. */
++static double
++t585_level (double light)
++{
++        static const double x[] = {0, 2, 8, 18, 27, 55, 180, 700, 3000};
++        static const double y[] = {10, 14, 33, 60, 78, 82, 87, 94, 100};
++        for (guint i = 1; i < G_N_ELEMENTS (x); i++)
++                if (light <= x[i])
++                        return y[i-1] + (light - x[i-1]) * (y[i] - y[i-1]) / (x[i] - x[i-1]);
++        return 100;
++}
++
+ static void
+ ch_backlight_renormalize (GsdPowerManager *manager)
+ {
+@@ -2565,9 +2578,8 @@
+                 return;
+         if (manager->ambient_last_absolute < 0)
+                 return;
+-        manager->ambient_norm_value = manager->ambient_last_absolute /
+-                                        (gdouble) manager->ambient_percentage_old;
+-        manager->ambient_norm_value *= 100.f;
++        manager->ambient_norm_value = CLAMP (manager->ambient_percentage_old -
++                                              t585_level (manager->ambient_last_absolute), -35., 20.);
+         manager->ambient_norm_required = FALSE;
+ }
+ 
+@@ -2852,7 +2864,7 @@
+         if (val_has == NULL || !g_variant_get_boolean (val_has))
+                 goto out;
+         val_als = g_dbus_proxy_get_cached_property (manager->iio_proxy, "LightLevel");
+-        if (val_als == NULL || g_variant_get_double (val_als) == 0.0)
++        if (val_als == NULL || g_variant_get_double (val_als) < 0.0)
+                 goto out;
+         manager->ambient_last_absolute = g_variant_get_double (val_als);
+         g_debug ("Read last absolute light level: %f", manager->ambient_last_absolute);
+@@ -2867,16 +2879,16 @@
+ 
+         /* time-weighted constant for moving average */
+         current_time = g_get_monotonic_time();
+-        if (manager->ambient_last_time)
++        if (manager->ambient_last_time && manager->ambient_accumulator >= 0)
+                 alpha = 1.0f / (1.0f + (GSD_AMBIENT_TIME_CONSTANT / (current_time - manager->ambient_last_time)));
+         else
+-                alpha = 0.0f;
++                alpha = 1.0f;
+         manager->ambient_last_time = current_time;
+ 
+         /* calculate exponential weighted moving average */
+-        brightness = manager->ambient_last_absolute * 100.f / manager->ambient_norm_value;
++        brightness = t585_level (manager->ambient_last_absolute) + manager->ambient_norm_value;
+         brightness = MIN (brightness, 100.f);
+-        brightness = MAX (brightness, 0.f);
++        brightness = MAX (brightness, 8.f);
+ 
+         manager->ambient_accumulator = (alpha * brightness) +
+                 (1.0 - alpha) * manager->ambient_accumulator;
+@@ -2888,7 +2900,9 @@
+         /* set new value */
+         g_debug ("Setting brightness from ambient %.1f%%",
+                  manager->ambient_accumulator);
+-        pc = manager->ambient_accumulator;
++        pc = (int) (manager->ambient_accumulator + 0.5);
++        if (ABS (pc - manager->ambient_percentage_old) < 3)
++                goto out;
+ 
+         if (manager->backlight)
+                 gsd_backlight_set_brightness_async (manager->backlight, pc, NULL, NULL, NULL);
+@@ -3017,9 +3031,9 @@
+                                   iio_proxy_appeared_cb,
+                                   iio_proxy_vanished_cb,
+                                   manager, NULL);
+-        manager->ambient_norm_required = TRUE;
++        manager->ambient_norm_required = FALSE;
+         manager->ambient_accumulator = -1.f;
+-        manager->ambient_norm_value = -1.f;
++        manager->ambient_norm_value = 0.f;
+         manager->ambient_percentage_old = -1.f;
+         manager->ambient_last_absolute = -1.f;
+         manager->ambient_last_time = 0;

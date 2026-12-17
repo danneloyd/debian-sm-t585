@@ -1,7 +1,7 @@
-![Debian 13 with Linux 7.3.8 and GNOME 48 on the Samsung Galaxy Tab A 10.1 SM-T585, ARM64 Beta 1](banner.svg)
+![Debian 13 with Linux 7.3.8 and GNOME 48 on the Samsung Galaxy Tab A 10.1 SM-T585, ARM64 Beta 1.1](banner.svg)
 
 <p align="center">
-  <a href="https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1"><strong>Download Beta 1</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1.1"><strong>Download Beta 1.1</strong></a> &nbsp; · &nbsp;
   <a href="#hardware-status">Hardware</a> &nbsp; · &nbsp;
   <a href="#installation">Installation</a> &nbsp; · &nbsp;
   <a href="#credits-and-sources">Credits</a>
@@ -9,19 +9,17 @@
 
 Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 
-**Beta 1** · Tested on the **SM-T585 rev06, 16 GB**.
+**Beta 1.1** · Tested on the **SM-T585 rev06, 16 GB**.
 
 
 ## Hardware status
 
-![40 features — 25 working, 10 partial, 5 unavailable](hardware-status.svg)
+![40 features — 31 working, 3 partial, 6 unavailable](hardware-status.svg)
 
-🟢 **25 Working** — works fully  
-🟡 **10 Partial** — drivers exist, but needs fixes or tuning  
-🔴 **5 Unavailable** — no driver, or temporarily disabled due to unresolved issues
+🟢 **31 Working** &nbsp; · &nbsp; 🟡 **3 Partial** &nbsp; · &nbsp; 🔴 **6 Unavailable**
 
 <details>
-<summary><strong>Show all hardware status (40 features)</strong></summary>
+<summary><strong>Show all 40 features</strong></summary>
 
 | Feature | Status |
 |---|---|
@@ -48,15 +46,15 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 | 3.5 mm headphone jack | 🟢 Working |
 | Built-in microphone | 🟢 Working |
 | Wired headset microphone | 🔴 Unavailable |
-| Rear camera | 🟡 Partial |
-| Front camera | 🟡 Partial |
-| Rear autofocus | 🟡 Partial |
+| Rear camera | 🟢 Working |
+| Front camera | 🟢 Working |
+| Rear autofocus | 🟢 Working |
 | MFC (hardware video) | 🟡 Partial |
 | Flashlight | 🔴 Unavailable |
 | Accelerometer | 🟢 Working |
-| Ambient light sensor | 🟡 Partial |
-| Magnetic cover sensor | 🟡 Partial |
-| Vibration | 🟡 Partial |
+| Ambient light sensor | 🟢 Working |
+| Magnetic cover sensor | 🟢 Working |
+| Vibration | 🟢 Working |
 | Battery gauge | 🟢 Working |
 | AC charging | 🟢 Working |
 | Charging from PC | 🟡 Partial |
@@ -65,6 +63,10 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 | Light sleep (s2idle) | 🟡 Partial |
 | Deep sleep | 🔴 Unavailable |
 | Restart and shutdown | 🟢 Working |
+
+Both cameras support rotation. Rear autofocus was tested with nearby text and distant objects. Apps may mirror their own preview.
+
+**Partial support** · Chromium uses software video decoding. A PC USB port may supply less power than the tablet needs. Charging pauses during light sleep. Use the power button while plugged in to blank the screen and keep charging.
 
 </details>
 
@@ -76,7 +78,7 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 > Installing Debian replaces your current system and **erases all internal user data**. Back up your files to another device and make sure you can restore your previous system. There is no automatic rollback.
 
 1. **Prepare the tablet.** Charge it to at least 50%. You need an unlocked bootloader and working TWRP recovery.
-2. **Prepare the PC.** Install [Python 3](https://www.python.org/downloads/). Download [the Beta 1 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1/SM-T585-Debian13-GNOME-Beta1.zip) and extract it on your PC. **Do not flash the ZIP in TWRP.**
+2. **Prepare the PC.** Install [Python 3](https://www.python.org/downloads/). Download [the Beta 1.1 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1.1/SM-T585-Debian13-GNOME-Beta1.1.zip) and extract it on your PC. **Do not flash the ZIP in TWRP.**
 3. **Set up ADB.** Download and extract [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools). On Windows, copy the files inside `platform-tools` into the folder containing `install.py` so that `adb.exe` is next to it. On Linux, make sure `adb` is on your PATH.
 4. **Connect the tablet.** Boot into TWRP and stay on its main screen. Connect the tablet to your PC with a USB data cable. Disconnect other Android devices.
 5. **Start the installer.** On the PC, open a terminal in the folder containing `install.py`. On Windows 11, right-click an empty area in that folder and choose **Open in Terminal**. Run the command below only when ready to erase. After the checks, installation starts **without another prompt**.
@@ -106,18 +108,18 @@ If installation fails, stay in TWRP and save the error message. See [troubleshoo
 <details>
 <summary><strong>Verify the download before installing</strong></summary>
 
-Compare the ZIP with the [published SHA-256](SM-T585-Debian13-GNOME-Beta1.zip.sha256). On Linux, save the checksum file alongside the ZIP first.
+Compare the ZIP with the [published SHA-256](SM-T585-Debian13-GNOME-Beta1.1.zip.sha256). On Linux, save the checksum file alongside the ZIP first.
 
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash .\SM-T585-Debian13-GNOME-Beta1.zip -Algorithm SHA256
+Get-FileHash .\SM-T585-Debian13-GNOME-Beta1.1.zip -Algorithm SHA256
 ```
 
 **Linux**
 
 ```sh
-sha256sum -c SM-T585-Debian13-GNOME-Beta1.zip.sha256
+sha256sum -c SM-T585-Debian13-GNOME-Beta1.1.zip.sha256
 ```
 
 To check the extracted files without connecting the tablet, run `python install.py --check`. Expect **Image verified**. The installation command already performs this check.
@@ -127,13 +129,19 @@ To check the extracted files without connecting the tablet, run `python install.
 ### Using Debian
 
 <details>
-<summary><strong>First boot, buttons and charging</strong></summary>
+<summary><strong>Tablet Settings, buttons and charging</strong></summary>
+
+Open **Tablet Settings** from the app grid to control the magnetic cover and vibration. Keyboard taps and notification banners have separate switches. No administrator password is needed.
+
+For automatic brightness, open **Settings → Power**. It is off by default.
 
 | Control | Action |
 |---|---|
 | Home | Show Overview or wake a blank screen |
-| Left capacitive key | Show or hide the on-screen keyboard |
-| Right capacitive key | Back in supported apps |
+| Menu (left key) | Show or hide the on-screen keyboard |
+| Back (right key) | Back in supported apps |
+| Close the magnetic cover | Sleep on battery or lock the screen while plugged in |
+| Volume keys | Adjust volume |
 | Power on battery | Enter light sleep |
 | Power while plugged in | Lock and blank the screen while charging continues |
 

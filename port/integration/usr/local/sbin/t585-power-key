@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-import time,struct,subprocess
+import time,struct,subprocess,os
 from pathlib import Path
 from gi.repository import Gio, GLib
 key=struct.Struct('@llHHi')
@@ -14,13 +14,48 @@ def display(value=None):
   return call(dc,p,i,'Get',GLib.Variant('(ss)',(dc,'PowerSaveMode'))).unpack()[0]
  call(dc,p,i,'Set',GLib.Variant('(ssv)',(dc,'PowerSaveMode',GLib.Variant('i',value))))
 last=-10
-with open('/dev/input/by-path/platform-gpio-keys-event','rb',buffering=0) as f:
- while True:
+prefs=Gio.Settings.new('org.t585.Tablet')
+lid_fd=None
+def update_cover(*args):
+ global lid_fd
+ if prefs.get_boolean('cover'):
+  if lid_fd is not None:
+   os.close(lid_fd)
+   lid_fd=None
+ elif lid_fd is None:
+  try:
+   system=Gio.bus_get_sync(Gio.BusType.SYSTEM,None)
+   result,fds=system.call_with_unix_fd_list_sync(
+    'org.freedesktop.login1','/org/freedesktop/login1','org.freedesktop.login1.Manager',
+    'Inhibit',GLib.Variant('(ssss)',('handle-lid-switch','Tablet Settings','Magnetic cover disabled','block')),
+    GLib.VariantType.new('(h)'),Gio.DBusCallFlags.NONE,3000,None,None)
+   lid_fd=fds.get(result.unpack()[0])
+  except GLib.Error as e:
+   print(e,flush=True)
+   prefs.set_boolean('cover',True)
+prefs.connect('changed::cover',update_cover)
+update_cover()
+def handle(f,condition):
+ global last
+ if condition & (GLib.IO_HUP|GLib.IO_ERR):
+  loop.quit()
+  return False
+ try:
   _,_,kind,code,value=key.unpack(f.read(key.size))
+  # SW_LID. logind handles locking on AC and suspend on battery.
+  if (kind,code)==(5,0):
+   if lid_fd is not None:
+    return True
+   if not value:
+    if display()>0: display(0)
+   elif Path('/sys/class/power_supply/sm5703-charger/online').read_text().strip()=='1':
+    time.sleep(.45)
+    display(3)
+   return True
   if (kind,code,value)==(1,172,1):
    if display()>0: display(0)
-   continue
-  if (kind,code,value)!=(1,116,1) or time.monotonic()-last<0.7:continue
+   return True
+  if (kind,code,value)!=(1,116,1) or time.monotonic()-last<0.7:return True
   last=time.monotonic()
   if display()>0:
    display(0)
@@ -31,4 +66,11 @@ with open('/dev/input/by-path/platform-gpio-keys-event','rb',buffering=0) as f:
   else:
    subprocess.run(['systemctl','suspend'])
    last=time.monotonic()
-
+ except GLib.Error as e:
+  print(e,flush=True)
+ return True
+loop=GLib.MainLoop()
+with open('/dev/input/by-path/platform-gpio-keys-event','rb',buffering=0) as stream:
+ GLib.unix_fd_add_full(GLib.PRIORITY_DEFAULT,stream.fileno(),GLib.IO_IN|GLib.IO_HUP|GLib.IO_ERR,lambda fd,condition,*args:handle(stream,condition))
+ loop.run()
+raise SystemExit(1)

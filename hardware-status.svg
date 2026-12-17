@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="22" viewBox="0 0 1100 22" role="img" aria-labelledby="title">
-  <title id="title">44 features — 27 working, 11 partial, 5 unavailable, 1 untested</title>
+  <title id="title">40 features — 31 working, 3 partial, 6 unavailable</title>
   <defs><clipPath id="bar"><rect width="1100" height="22" rx="11"/></clipPath></defs>
   <g clip-path="url(#bar)">
-    <rect width="675" height="22" fill="#27b574"/>
-    <rect x="675" width="275" height="22" fill="#efb536"/>
-    <rect x="950" width="125" height="22" fill="#ec6067"/>
-    <rect x="1075" width="25" height="22" fill="#959eae"/>
-    <path d="M675 0v22M950 0v22M1075 0v22" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
+    <rect width="1100" height="22" fill="#ec6067"/>
+    <rect width="935.0" height="22" fill="#efb536"/>
+    <rect width="852.5" height="22" fill="#27b574"/>
+    <path d="M852.5 0v22M935.0 0v22" stroke="#fff" stroke-opacity=".85" stroke-width="2"/>
   </g>
 </svg>

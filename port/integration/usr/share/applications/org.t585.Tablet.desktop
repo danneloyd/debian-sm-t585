@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Tablet Settings
+Name[ru]=Настройки планшета
+Comment=Vibration and magnetic cover
+Icon=preferences-system-symbolic
+Exec=/usr/local/bin/t585-settings
+Categories=Settings;HardwareSettings;
+Keywords=Tablet;Haptics;Vibration;Cover;Lid;
+StartupNotify=true

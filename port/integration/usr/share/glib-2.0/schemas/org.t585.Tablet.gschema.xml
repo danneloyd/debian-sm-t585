@@ -1,0 +1,7 @@
+<schemalist>
+ <schema id="org.t585.Tablet" path="/org/t585/tablet/">
+  <key name="keyboard" type="b"><default>true</default></key>
+  <key name="notifications" type="b"><default>true</default></key>
+  <key name="cover" type="b"><default>true</default></key>
+ </schema>
+</schemalist>
