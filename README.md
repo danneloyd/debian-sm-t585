@@ -4,7 +4,6 @@
   <a href="https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1"><strong>Download Beta 1</strong></a> &nbsp; · &nbsp;
   <a href="#hardware-status">Hardware</a> &nbsp; · &nbsp;
   <a href="#installation">Installation</a> &nbsp; · &nbsp;
-  <a href="#roadmap">Roadmap</a> &nbsp; · &nbsp;
   <a href="#credits-and-sources">Credits</a>
 </p>
 
@@ -33,14 +32,14 @@ Results include development tests and the clean Beta 1 install on one tablet. Ha
 
 🟢 **27** Working &nbsp; · &nbsp; 🟡 **11** Partial &nbsp; · &nbsp; 🔴 **5** Unavailable &nbsp; · &nbsp; ⚪ **1** Untested
 
-Expand a section for details on each of the 44 features.
+Expand a section for test results. *Italics show what we plan to work on next.*
 
 <details>
 <summary><strong>System and storage</strong> — Boot, CPU, RAM, eMMC, microSD and USB</summary>
 
 | Component | Beta 1 | Test results and plans |
 |---|---|---|
-| **Boot · U-Boot** | 🟢 Working | Boots Debian directly from eMMC. No SD card or PC needed after installation. *Document the build process.* |
+| **Boot · U-Boot** | 🟢 Working | Boots Debian directly from eMMC. No SD card or PC needed after installation. *Document a reproducible build and test more tablets.* |
 | **CPU · Exynos 7870** | 🟢 Working | Eight Cortex-A53 cores with dynamic clock scaling up to 1,586 MHz. |
 | **RAM · 2 GB** | 🟢 Working | GNOME runs with 1 GiB of zstd-compressed zram swap configured. Heavy browser tabs still compete for RAM. *Monitor memory pressure.* |
 | **Internal eMMC · 16 GB** | 🟢 Working | The installer expands the ext4 root to fill USERDATA, about 10.85 GiB before filesystem overhead. Other Samsung partitions remain separate. |
@@ -72,7 +71,7 @@ Expand a section for details on each of the 44 features.
 | Component | Beta 1 | Test results and plans |
 |---|---|---|
 | **Wi-Fi · Qualcomm QCA9377** | 🟢 Working | The ath10k SDIO driver and NetworkManager provide Wi-Fi through GNOME Settings. Reconnection tested. |
-| **Bluetooth · QCA9377** | 🟢 Working | BlueZ uses the tablet’s factory address from EFS. A Logitech M650 L mouse reconnected after reboot. *Monitor reconnection after suspend.* |
+| **Bluetooth · QCA9377** | 🟢 Working | BlueZ uses the tablet’s factory address from EFS. A Logitech M650 L mouse reconnected after reboot. *Test long sessions and reconnection after suspend.* |
 | **Bluetooth audio** | 🟢 Working | Sony WH-CH520 headphone playback verified. Call audio and headset microphone remain untested. |
 | **LTE / SIM** | 🔴 Unavailable | The LTE model runs Debian, but the image has no working cellular modem integration. No mobile data, calls or SMS. *Longer term, bring up the modem and test SIM detection and mobile data first.* |
 | **GPS / GNSS** | 🔴 Unavailable | No working receiver integration for satellite positioning in this image. *Longer term, bring up the receiver and verify a satellite fix in Linux.* |
@@ -103,7 +102,7 @@ Expand a section for details on each of the 44 features.
 | **H.264 decoding · Samsung MFC v10** | 🟢 Working | GStreamer decoded 60 of 60 frames at 720p through the hardware decoder with zero drops. *Test longer clips and other formats.* |
 | **Chromium video playback** | 🟡 Partial | H.264 played in software. The MFC block stayed idle during the browser test. *Evaluate browser support for the available decoder interface.* |
 | **Hardware video encoding** | ⚪ Untested | The MFC encoder device is present. End-to-end recording with hardware encoding has not been verified. *Verify separately from decoding.* |
-| **Flashlight · SM5703** | 🔴 Unavailable | A prototype worked on battery with a 60-second timeout. The flash shares power management with charging and OTG. Disabled in Beta 1. *Deferred until USB and charging behavior can be validated.* |
+| **Flashlight · SM5703** | 🔴 Unavailable | A prototype worked on battery with a 60-second timeout. The flash shares power management with charging and OTG. Disabled in Beta 1. *Test safe operation with USB and charging before enabling the flashlight.* |
 
 </details>
 
@@ -137,19 +136,35 @@ Expand a section for details on each of the 44 features.
 
 ## Installation
 
+**Before you start** · SM-T585 rev06 with the original 16 GB layout, unlocked bootloader, working TWRP and at least 50% battery. Check the revision yourself. The installer cannot detect it.
+
 > [!WARNING]
-> Installing Debian replaces the current system and **erases all files on internal storage**. Back up your files to another device first. Run the installer on a PC. **Do not flash the ZIP in TWRP.**
+> This replaces your system and **erases all internal user data**. Back up your files off the tablet and make sure you can restore your previous system. There is no automatic rollback.
 
-### 1. Prepare
+1. **On your PC**, install [Python 3](https://www.python.org/downloads/) and add [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) to PATH. Download [the Beta 1 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1/SM-T585-Debian13-GNOME-Beta1.zip) and extract it. Do not flash the ZIP in TWRP.
+2. **On the tablet**, boot into TWRP and connect it to the PC with a USB data cable. Disconnect other Android devices.
+3. **Open a terminal** in the folder containing `install.py`. Run the command below only when ready to erase. It checks the image and device, then starts writing **without another prompt**.
 
-- Check the model and revision yourself. The installer cannot verify the revision. Only the **SM-T585 rev06** with its original 16 GB layout has been tested.
-- You need an unlocked bootloader, working TWRP and a way to restore your previous system. There is no automatic rollback.
-- Charge to at least 50%. Use a reliable USB data cable and a PC with [Python 3](https://www.python.org/downloads/) and [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools). Put `adb` on your PATH.
-- Download **SM-T585-Debian13-GNOME-Beta1.zip** and its matching `.sha256` from [Releases](https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1). The source archives do not contain the installer payload.
+```sh
+python install.py --erase-userdata
+```
 
-### 2. Verify on the PC
+Keep USB connected even after **64 /64**. When you see **Installed and verified**, tap **Reboot → System** in TWRP. Follow the GNOME setup wizard to create your account.
 
-In the download directory, compare the result with the [published SHA-256](SM-T585-Debian13-GNOME-Beta1.zip.sha256).
+<details>
+<summary><strong>Need help with Python, ADB or an installation error?</strong></summary>
+
+- **Python not found** — Try `py -3` on Windows or `python3` on Linux in place of `python`.
+- **ADB not found** — Add the extracted `platform-tools` folder to PATH and reopen the terminal. On Windows you can also copy the contents of `platform-tools` next to `install.py`.
+- **Tablet not detected** — Run `adb devices`. Look for a single device in `recovery` state. Check TWRP, the cable and USB drivers.
+- **Installation stopped** — Stay in TWRP and save the error message. Check the connection and verify the download. Never bypass a model or partition check.
+
+</details>
+
+<details>
+<summary><strong>Verify the download before installing</strong></summary>
+
+Compare the ZIP with the [published SHA-256](SM-T585-Debian13-GNOME-Beta1.zip.sha256). On Linux, save the checksum file alongside the ZIP first.
 
 **Windows PowerShell**
 
@@ -163,38 +178,12 @@ Get-FileHash .\SM-T585-Debian13-GNOME-Beta1.zip -Algorithm SHA256
 sha256sum -c SM-T585-Debian13-GNOME-Beta1.zip.sha256
 ```
 
-Extract the entire ZIP. Open a terminal in the folder containing `install.py` and all 64 compressed parts. Use `python3` or `py -3` if required by your PC.
+To check the extracted files without connecting the tablet, run `python install.py --check`. Expect **Image verified**. The installation command already performs this check.
 
-```sh
-python install.py --check
-```
+</details>
 
-Expect **Image verified**. This checks the files offline. Device checks happen during installation.
-
-### 3. Install from the PC
-
-Boot into TWRP, connect USB and close file transfers. Leave only this tablet connected. Run the following on the PC.
-
-```sh
-adb devices
-```
-
-Continue only if one device appears in **recovery** state. TWRP and your microSD card will stay intact.
-
-> [!CAUTION]
-> The next command erases internal user data immediately after the checks. There is no second prompt.
-
-```sh
-python install.py --erase-userdata
-```
-
-Keep USB connected after **64 /64**. Verification can take several minutes. Wait for **Installed and verified**, then select **Reboot → System** in TWRP.
-
-If installation fails, stay in TWRP and save the error message. Check the cable and verify the download before retrying.
-
-### 4. First boot
-
-Follow the setup wizard to create your account, choose a keyboard layout and connect to Wi-Fi. Chromium, Files, Camera and GNOME Software are included.
+<details>
+<summary><strong>First boot, buttons and charging</strong></summary>
 
 | Control | Action |
 |---|---|
@@ -206,16 +195,7 @@ Follow the setup wizard to create your account, choose a keyboard layout and con
 
 **Charging tip** · Press Power while plugged in to turn off the screen and keep charging. Choosing **Suspend** pauses charging.
 
-## Roadmap
-
-Our goal is full hardware support. Here’s what we’re working toward.
-
-| Stage | Focus |
-|---|---|
-| **Delivered in Beta 1** | Internal boot, first-run setup, a touch-friendly GNOME desktop, wireless networking, audio, cameras and removable storage. |
-| **Next** | Measure standby drain, improve charging and wake behavior, and check long sessions for rotation or Bluetooth issues. |
-| **After that** | Improve autofocus, browser video and headset input. Document a repeatable build and test more tablets. |
-| **Longer term** | Bring up **LTE and GPS**, starting with SIM detection, mobile data and satellite positioning. Explore deep sleep, safe flashlight operation, cover actions and vibration feedback. |
+</details>
 
 <details>
 <summary><strong>Updates and kernel compatibility</strong></summary>
