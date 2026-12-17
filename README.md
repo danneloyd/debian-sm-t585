@@ -16,7 +16,6 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 
 ![40 features — 31 working, 3 partial, 6 unavailable](hardware-status.svg)
 
-🟢 **31 Working** &nbsp; · &nbsp; 🟡 **3 Partial** &nbsp; · &nbsp; 🔴 **6 Unavailable**
 
 <details>
 <summary><strong>Show all 40 features</strong></summary>
@@ -33,7 +32,7 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 | Recovery (TWRP) | 🟢 Working |
 | LCD | 🟢 Working |
 | Backlight | 🟢 Working |
-| GPU | 🟢 Working |
+| GPU | 🟢 Working  |
 | Touchscreen | 🟢 Working |
 | Home and volume keys | 🟢 Working |
 | Capacitive keys | 🟢 Working |
@@ -45,7 +44,7 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 | Speakers | 🟢 Working |
 | 3.5 mm headphone jack | 🟢 Working |
 | Built-in microphone | 🟢 Working |
-| Wired headset microphone | 🔴 Unavailable |
+| Wired headset microphone | 🟠 Not working |
 | Rear camera | 🟢 Working |
 | Front camera | 🟢 Working |
 | Rear autofocus | 🟢 Working |
@@ -55,12 +54,13 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 | Ambient light sensor | 🟢 Working |
 | Magnetic cover sensor | 🟢 Working |
 | Vibration | 🟢 Working |
+| Battery Management System | 🟡 Partial (Temporarily Limited to Safe Levels) |
 | Battery gauge | 🟢 Working |
 | AC charging | 🟢 Working |
-| Charging from PC | 🟡 Partial |
+| Charging from PC | 🟢 Working |
 | Power button | 🟢 Working |
 | Touch wake | 🔴 Unavailable |
-| Light sleep (s2idle) | 🟡 Partial |
+| Light sleep (s2idle) | 🟡 Partial (Only on battery) |
 | Deep sleep | 🔴 Unavailable |
 | Restart and shutdown | 🟢 Working |
 
