@@ -16,7 +16,9 @@
 >
 > To return to stock Android, I recommend using **Odin** to perform a clean flash of the **full Samsung stock firmware for the SM-T585**. This will erase your Debian installation and its data.
 
-**Tested recovery** · [Unofficial TWRP 3.7.0_9-0 for SM-T585 (gtaxllte), 20250312-b2 on XDA](https://xdaforums.com/t/lineageos-19-1-for-sm-t580-gtaxlwifi-sm-t585-gtaxllte-sm-p580-gtanotexlwifi-and-sm-p585-gtanotexllte.4432957/post-89998855)
+**Recommended recovery** · Any compatible TWRP build for the SM-T585 should work. I recommend the build below because I tested the installation with it.
+
+[Unofficial TWRP 3.7.0_9-0 for SM-T585 (gtaxllte), 20250312-b2 on XDA](https://xdaforums.com/t/lineageos-19-1-for-sm-t580-gtaxlwifi-sm-t585-gtaxllte-sm-p580-gtanotexlwifi-and-sm-p585-gtanotexllte.4432957/post-89998855)
 
 [Download recovery image (.img)](https://xdaforums.com/attachments/twrp-3-7-0_9-0-gtaxllte_13-_unofficial-20250312-b2-img.6206645/) · [Download Odin package (.tar)](https://xdaforums.com/attachments/twrp-3-7-0_9-0-gtaxllte_13-_unofficial-20250312-b2-tar.6206643/)
 
