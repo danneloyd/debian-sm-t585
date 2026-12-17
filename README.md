@@ -72,12 +72,18 @@ Both cameras support rotation. Rear autofocus was tested with nearby text and di
 
 ## Installation
 
-**Supported tablet** · Samsung Galaxy Tab A 10.1 LTE (2016), **SM-T585 rev06**, original 16 GB layout. Check the revision yourself. The installer cannot detect it.
-
 > [!WARNING]
+> I tested this build only on the **Samsung Galaxy Tab A 10.1 LTE (2016), SM-T585 rev06, 16 GB**, with the original partition layout. The installer cannot detect the board revision.
+>
+> **Do not install if your hardware or partition layout differs, or if you are unsure.** You proceed at your own risk. I am not responsible for device damage or data loss.
+>
 > Installing Debian replaces your current system and **erases all internal user data**. Back up your files to another device and make sure you can restore your previous system. There is no automatic rollback.
 >
 > To return to stock Android, I recommend using **Odin** to perform a clean flash of the **full Samsung stock firmware for the SM-T585**. This will erase your Debian installation and its data.
+
+**Tested recovery** · [Unofficial TWRP 3.7.0_9-0 for SM-T585 (gtaxllte), 20250312-b2 on XDA](https://xdaforums.com/t/lineageos-19-1-for-sm-t580-gtaxlwifi-sm-t585-gtaxllte-sm-p580-gtanotexlwifi-and-sm-p585-gtanotexllte.4432957/post-89998855)
+
+[Download recovery image (.img)](https://xdaforums.com/attachments/twrp-3-7-0_9-0-gtaxllte_13-_unofficial-20250312-b2-img.6206645/) · [Download Odin package (.tar)](https://xdaforums.com/attachments/twrp-3-7-0_9-0-gtaxllte_13-_unofficial-20250312-b2-tar.6206643/)
 
 1. **Prepare the tablet.** Charge it to at least 50%. You need an unlocked bootloader and working TWRP recovery.
 2. **Prepare the PC.** Install [Python 3](https://www.python.org/downloads/). Download [the Beta 1.1 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1.1/SM-T585-Debian13-GNOME-Beta1.1.zip) and extract it on your PC. **Do not flash the ZIP in TWRP.**
