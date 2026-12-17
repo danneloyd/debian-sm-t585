@@ -8,14 +8,9 @@
   <a href="#credits-and-sources">Credits</a>
 </p>
 
-## Debian on the Galaxy Tab A
+Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016). Set up your account by touch, connect to Wi-Fi and install apps from GNOME Software.
 
-This project brings native Debian to the **Samsung Galaxy Tab A 10.1 LTE (2016)**. The goal is to support the whole tablet, from everyday touch controls to the cellular modem and GPS, through the standard GNOME desktop.
-
-Beta 1 boots from internal storage. Create your account on the touchscreen, connect to Wi-Fi, pair a Bluetooth mouse or headphones and install apps through GNOME Software.
-
-> [!NOTE]
-> **Tested on one SM-T585 rev06 with 16 GB of storage.** LTE and GPS are planned for later. For now, use Wi-Fi for internet access. Installation erases internal user data. Read the [installation guide](#installation) before you start.
+**Beta 1** · Tested on the **SM-T585 rev06, 16 GB**. LTE and GPS are planned for later.
 
 <details>
 <summary><strong>Test device and software versions</strong></summary>
@@ -28,17 +23,17 @@ Beta 1 boots from internal storage. Create your account on the touchscreen, conn
 | Display | 10.1-inch touchscreen · 1920 × 1200 |
 | Software | Debian 13 Trixie · Linux 7.3.8 custom build · GNOME Shell 48.7 · GDM |
 
+Results include development tests and the clean Beta 1 install on one tablet. Hardware names follow the [device tree](port/board.dts).
+
 </details>
 
 ## Hardware status
 
-| At a glance | Beta 1 |
-|---|---|
-| 🟢 Working | Touch, graphics, rotation, Wi-Fi, Bluetooth, speakers, headphones, built-in microphone, eMMC, microSD and USB OTG |
-| 🟡 Partial | Camera features, automatic brightness, video acceleration, screen wake and sleep |
-| 🔴 Unavailable | LTE, GPS, rear autofocus in apps, wired headset microphone, flashlight and deep sleep |
+![44 features — 27 working, 11 partial, 5 unavailable, 1 untested](hardware-status.svg)
 
-**Expand a section** for component models, test results and plans. Gray means untested. The tables combine development tests and the clean Beta 1 install. Chip names come from the [device tree](port/board.dts).
+🟢 **27** Working &nbsp; · &nbsp; 🟡 **11** Partial &nbsp; · &nbsp; 🔴 **5** Unavailable &nbsp; · &nbsp; ⚪ **1** Untested
+
+Expand a section for details on each of the 44 features.
 
 <details>
 <summary><strong>System and storage</strong> — Boot, CPU, RAM, eMMC, microSD and USB</summary>
@@ -143,12 +138,12 @@ Beta 1 boots from internal storage. Create your account on the touchscreen, conn
 ## Installation
 
 > [!WARNING]
-> This is a single-boot installation. It replaces **BOOT** and erases **USERDATA**, including internal shared files. The SM-T580, other board revisions and modified partition layouts are untested. The installer cannot verify board revision. **Do not flash the ZIP in TWRP.**
+> Installing Debian replaces the current system and **erases all files on internal storage**. Back up your files to another device first. Run the installer on a PC. **Do not flash the ZIP in TWRP.**
 
 ### 1. Prepare
 
-- Confirm **SM-T585 rev06** with the original 16 GB layout, an unlocked bootloader and working TWRP. If uncertain, stop here.
-- Have a known-good way to restore your previous system. Save your data and backups **off the tablet**. There is no automatic rollback.
+- Check the model and revision yourself. The installer cannot verify the revision. Only the **SM-T585 rev06** with its original 16 GB layout has been tested.
+- You need an unlocked bootloader, working TWRP and a way to restore your previous system. There is no automatic rollback.
 - Charge to at least 50%. Use a reliable USB data cable and a PC with [Python 3](https://www.python.org/downloads/) and [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools). Put `adb` on your PATH.
 - Download **SM-T585-Debian13-GNOME-Beta1.zip** and its matching `.sha256` from [Releases](https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1). The source archives do not contain the installer payload.
 
@@ -184,22 +179,22 @@ Boot into TWRP, connect USB and close file transfers. Leave only this tablet con
 adb devices
 ```
 
-Continue only if one device appears in **recovery** state. The installer reads the factory Bluetooth address from EFS mounted read-only. It leaves recovery and microSD untouched.
+Continue only if one device appears in **recovery** state. TWRP and your microSD card will stay intact.
 
 > [!CAUTION]
-> The next command authorizes erasing USERDATA and replacing BOOT. There is no further confirmation prompt.
+> The next command erases internal user data immediately after the checks. There is no second prompt.
 
 ```sh
 python install.py --erase-userdata
 ```
 
-Keep USB connected after **64 /64**. The installer reads back 4 GiB, verifies the filesystem, expands it to fit USERDATA and writes BOOT last. Wait for **Installed and verified**, then select **Reboot → System** in TWRP.
+Keep USB connected after **64 /64**. Verification can take several minutes. Wait for **Installed and verified**, then select **Reboot → System** in TWRP.
 
-If an error occurs, stay in TWRP. Save the error, check the cable and verify the archive. Do not force a reboot into a partially written image or substitute another device's partition numbers.
+If installation fails, stay in TWRP and save the error message. Check the cable and verify the download before retrying.
 
 ### 4. First boot
 
-Create a user and password in GNOME Initial Setup. Choose English if desired, check keyboard layouts, reconnect Wi-Fi and pair Bluetooth accessories. GNOME Software needs internet access to populate its catalog. Included apps cover Files, Settings, Console, Disks, Software, Camera and Chromium. See the [package manifest](packages.tsv).
+Follow the setup wizard to create your account, choose a keyboard layout and connect to Wi-Fi. Chromium, Files, Camera and GNOME Software are included.
 
 | Control | Action |
 |---|---|
@@ -209,11 +204,11 @@ Create a user and password in GNOME Initial Setup. Choose English if desired, ch
 | Power on battery | Enter light sleep |
 | Power while plugged in | Lock and blank the screen while charging continues |
 
-Simulated Secondary Click is enabled in Accessibility. Automatic idle blanking is disabled. To keep charging, use Power while connected to a suitable 5 V / 2 A adapter. Choosing **Suspend** explicitly pauses charging.
+**Charging tip** · Press Power while plugged in to turn off the screen and keep charging. Choosing **Suspend** pauses charging.
 
 ## Roadmap
 
-The long-term goal is full hardware support. Priorities reflect what most affects daily use. There are no fixed release dates.
+Our goal is full hardware support. Here’s what we’re working toward.
 
 | Stage | Focus |
 |---|---|
@@ -222,9 +217,12 @@ The long-term goal is full hardware support. Priorities reflect what most affect
 | **After that** | Improve autofocus, browser video and headset input. Document a repeatable build and test more tablets. |
 | **Longer term** | Bring up **LTE and GPS**, starting with SIM detection, mobile data and satellite positioning. Explore deep sleep, safe flashlight operation, cover actions and vibration feedback. |
 
-## Maintenance
+<details>
+<summary><strong>Updates and kernel compatibility</strong></summary>
 
-Use Debian updates for regular applications. Keep the matching BOOT, `/boot/gmem.efi` and `/boot/tab1.dtb` together. U-Boot verifies both hashes. Installing a different kernel package alone can leave this tablet unable to boot.
+Use Debian updates for apps. Keep the supplied kernel and boot files together. Replacing only the kernel can prevent the tablet from starting. See the [build notes](SOURCES.md) and [package list](packages.tsv).
+
+</details>
 
 ## Credits and sources
 
@@ -237,6 +235,6 @@ Use Debian updates for regular applications. Keep the matching BOOT, `/boot/gmem
 | [followmsi / Samsung Exynos7870 kernel](https://github.com/followmsi/android_kernel_samsung_exynos7870/tree/cf2c45365dd90d5c535b235a188856685027e1f8/arch/arm64/boot/dts) | Samsung downstream board references, including European LTE hardware. |
 | [Debian firmware-atheros](https://packages.debian.org/trixie/firmware-atheros) and [wireless-regdb](https://packages.debian.org/trixie/wireless-regdb) | QCA9377 Wi-Fi, Bluetooth firmware and wireless regulatory data. See [firmware notices](port/firmware-atheros.copyright). |
 
-Thank you to the Exynos7870, Galaxy Tab A, Debian, GNOME and Linux graphics contributors. The SM-T585 port and test results are specific to this project.
+Thanks to everyone who made this independent port possible.
 
-This is an independent community port. See the [build notes](SOURCES.md) for the modified kernel and bootloader archives, board configuration, tablet services and firmware notices.
+[Build notes and source archives](SOURCES.md)
