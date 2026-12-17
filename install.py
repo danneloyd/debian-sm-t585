@@ -71,7 +71,7 @@ sh("test -f /tmp/T585root/boot/tab1.dtb && test -f /tmp/T585root/boot/gmem.efi")
 if sh("if test -f /tmp/T585.bt; then echo yes; fi")=="yes":
  sh("sed s/FACTORY_ADDRESS/$(cat /tmp/T585.bt)/ /tmp/T585root/usr/share/t585/bt.service >/tmp/T585root/"+bt+" && mkdir -p /tmp/T585root/etc/systemd/system/bluetooth.service.wants && ln -sf ../t585-bt-address.service /tmp/T585root/etc/systemd/system/bluetooth.service.wants/t585-bt-address.service")
 sh("test -s /tmp/T585root/"+bt+" && test -x /tmp/T585root/usr/libexec/gnome-initial-setup && test -f /tmp/T585root/usr/local/sbin/t585-bt-firmware")
-for name,expected in [("gmem.efi","8f8d3294216e23d106c7adfe44529ae4ce757bb844dc9ff1b65348e009cf4ed4"),("tab1.dtb","9838d0e360ab8e5a9f715e493518e357321da294cbeec4c994b44a4f34f9365d")]:
+for name,expected in [("gmem.efi","54077fd07010056c8fd06a4a5728d73dbdd6a66349bbc91731830a7a0b3cd578"),("tab1.dtb","9838d0e360ab8e5a9f715e493518e357321da294cbeec4c994b44a4f34f9365d")]:
  require(sh("sha256sum /tmp/T585root/boot/"+name).split()[0]==expected,"Kernel or DTB mismatch")
 sh("sync && umount /tmp/T585root")
 print("Installing BOOT.",flush=True)
