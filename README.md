@@ -8,7 +8,7 @@
   <a href="#credits-and-sources">Credits</a>
 </p>
 
-Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016). Set up your account by touch, connect to Wi-Fi and install apps from GNOME Software.
+Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 
 **Beta 1** · Tested on the **SM-T585 rev06, 16 GB**. LTE and GPS are planned for later.
 
