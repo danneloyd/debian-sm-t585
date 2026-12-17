@@ -185,4 +185,3 @@ Thanks to everyone who made this independent port possible.
 [Build notes and source archives](SOURCES.md)
 
 [Debian Open Use Logo](https://www.debian.org/logos/) © 1999 Software in the Public Interest, Inc. · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
-````[cite: 1]
