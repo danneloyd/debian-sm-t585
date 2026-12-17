@@ -76,6 +76,8 @@ Both cameras support rotation. Rear autofocus was tested with nearby text and di
 
 > [!WARNING]
 > Installing Debian replaces your current system and **erases all internal user data**. Back up your files to another device and make sure you can restore your previous system. There is no automatic rollback.
+>
+> To return to stock Android, I recommend using **Odin** to perform a clean flash of the **full Samsung stock firmware for the SM-T585**. This will erase your Debian installation and its data.
 
 1. **Prepare the tablet.** Charge it to at least 50%. You need an unlocked bootloader and working TWRP recovery.
 2. **Prepare the PC.** Install [Python 3](https://www.python.org/downloads/). Download [the Beta 1.1 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1.1/SM-T585-Debian13-GNOME-Beta1.1.zip) and extract it on your PC. **Do not flash the ZIP in TWRP.**
