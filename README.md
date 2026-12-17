@@ -14,13 +14,20 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 <details>
 <summary><strong>Test device and software versions</strong></summary>
 
-| | Test unit |
-|---|---|
-| Model | Samsung Galaxy Tab A 10.1 (2016) LTE, SM-T585, `gtaxllte`, board revision 06 |
-| Processor and graphics | Exynos 7870 · 8 × Cortex-A53 · Mali-T830 |
-| Memory and storage | 2 GB RAM · 16 GB eMMC · stock partition layout |
-| Display | 10.1-inch touchscreen · 1920 × 1200 |
-| Software | Debian 13 Trixie · Linux 7.3.8 custom build · GNOME Shell 48.7 · GDM |
+<table>
+<tr>
+<td valign="top" width="60%">
+<strong>Model</strong><br>Samsung Galaxy Tab A 10.1 (2016) LTE, SM-T585, <code>gtaxllte</code>, board revision 06<br><br>
+<strong>Processor and graphics</strong><br>Exynos 7870 · 8 × Cortex-A53 · Mali-T830<br><br>
+<strong>Memory and storage</strong><br>2 GB RAM · 16 GB eMMC · stock partition layout<br><br>
+<strong>Display</strong><br>10.1-inch touchscreen · 1920 × 1200<br><br>
+<strong>Software</strong><br>Debian 13 Trixie · Linux 7.3.8 custom build · GNOME Shell 48.7 · GDM
+</td>
+<td align="center" valign="middle" width="40%">
+<a href="assets/sm-t585-gnome.jpg"><img src="assets/sm-t585-gnome.jpg" width="300" alt="GNOME System Details on the SM-T585 test tablet running Debian 13"></a>
+</td>
+</tr>
+</table>
 
 Results include development tests and the clean Beta 1 install on one tablet. Hardware names follow the [device tree](port/board.dts).
 
