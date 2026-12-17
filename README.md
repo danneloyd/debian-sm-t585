@@ -35,15 +35,14 @@ Results include development tests and the clean Beta 1 install on one tablet. Ha
 
 ## Hardware status
 
-![44 features — 27 working, 11 partial, 5 unavailable, 1 untested](hardware-status.svg)
+![40 features — 25 working, 10 partial, 5 unavailable](hardware-status.svg)
 
-🟢 **27 Working** — works fully  
-🟡 **11 Partial** — drivers exist, but needs fixes or tuning  
-🔴 **5 Unavailable** — no driver, or temporarily disabled due to unresolved issues  
-⚪ **1 Untested** — present, not yet verified
+🟢 **25 Working** — works fully  
+🟡 **10 Partial** — drivers exist, but needs fixes or tuning  
+🔴 **5 Unavailable** — no driver, or temporarily disabled due to unresolved issues
 
 <details>
-<summary><strong>Show all hardware status (44 features)</strong></summary>
+<summary><strong>Show all hardware status (40 features)</strong></summary>
 
 | Feature | Status |
 |---|---|
@@ -64,7 +63,6 @@ Results include development tests and the clean Beta 1 install on one tablet. Ha
 | On-screen keyboard | 🟢 Working |
 | Wi-Fi | 🟢 Working |
 | Bluetooth | 🟢 Working |
-| Bluetooth audio | 🟢 Working |
 | LTE / SIM | 🔴 Unavailable |
 | GPS / GNSS | 🔴 Unavailable |
 | Speakers | 🟢 Working |
@@ -74,20 +72,17 @@ Results include development tests and the clean Beta 1 install on one tablet. Ha
 | Rear camera | 🟡 Partial |
 | Front camera | 🟡 Partial |
 | Rear autofocus | 🟡 Partial |
-| Browser camera access | 🟡 Partial |
-| H.264 decoding | 🟢 Working |
-| Chromium video playback | 🟡 Partial |
-| Hardware video encoding | ⚪ Untested |
+| MFC (hardware video) | 🟡 Partial |
 | Flashlight | 🔴 Unavailable |
 | Accelerometer | 🟢 Working |
 | Ambient light sensor | 🟡 Partial |
 | Magnetic cover sensor | 🟡 Partial |
 | Vibration | 🟡 Partial |
 | Battery gauge | 🟢 Working |
-| Wall charging | 🟢 Working |
+| AC charging | 🟢 Working |
 | Charging from PC | 🟡 Partial |
 | Power button | 🟢 Working |
-| Screen wake | 🟡 Partial |
+| Touch wake | 🔴 Unavailable |
 | Light sleep (s2idle) | 🟡 Partial |
 | Deep sleep | 🔴 Unavailable |
 | Restart and shutdown | 🟢 Working |
