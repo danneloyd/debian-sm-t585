@@ -1,6 +1,6 @@
 # Sources and build notes
 
-[Back to the installation guide](README.md) · [Beta 1.1 assets](https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1.1)
+[Back to the installation guide](README.md) · [Beta 1.1.1 assets](https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1.1.1)
 
 ## Upstream work
 
@@ -17,7 +17,7 @@ Thank you to the Exynos7870, Galaxy Tab A, Debian, GNOME and Linux graphics cont
 
 ## What is archived
 
-- **SM-T585-Beta1.1-kernel-uboot.tar.gz** in Releases contains the modified Linux and U-Boot source trees from the build VM. The automatic GitHub source ZIP contains only this repository. [Source archive SHA-256](SM-T585-Beta1.1-kernel-uboot.tar.gz.sha256).
+- **SM-T585-Beta1.1.1-kernel-uboot.tar.gz** in Releases contains the modified Linux and U-Boot source trees from the build VM. The automatic GitHub source ZIP contains only this repository. [Source archive SHA-256](SM-T585-Beta1.1.1-kernel-uboot.tar.gz.sha256).
 - [Kernel config](port/linux.config), [U-Boot config](port/u-boot.config) and [board DTS](port/board.dts). The DTS is a decompilation of the shipped DTB for inspection. Recompiling it can change the binary hash.
 - [Tablet integration](port/integration/) includes GNOME defaults, the keyboard extension, camera rotation service, button handlers, sensor rules, Bluetooth setup, ALSA state and microSD eject helper.
 - [Early init](port/internal-init), [initramfs manifest](port/internal.list), [kernel packaging](port/kernel.sh) and [filesystem packing](port/pack.sh) document the build environment. The scripts reference intermediate artifacts, firmware, absolute VM paths and tools outside this repository. This is a development snapshot. A standalone rebuild is still pending.
@@ -38,10 +38,10 @@ The custom kernel and BOOT form a matched pair. U-Boot checks the kernel and DTB
 
 ## Firmware and distribution
 
-The Beta 1.1 image includes Samsung MFC v10 firmware as `/usr/lib/firmware/s5p-mfc-v10.fw` (SHA-256 `bbdeb79ce68ec509549d6f00701c1d55b0835d371f8403e6a5a7f40bc05f5cb4`). Its exact distribution terms have not been verified. Check redistribution rights before mirroring this firmware. Third-party components retain their own licenses. Consult the license files in the source trees and Debian package notices.
+The Beta 1.1.1 image includes Samsung MFC v10 firmware as `/usr/lib/firmware/s5p-mfc-v10.fw` (SHA-256 `bbdeb79ce68ec509549d6f00701c1d55b0835d371f8403e6a5a7f40bc05f5cb4`). Its exact distribution terms have not been verified. Check redistribution rights before mirroring this firmware. Third-party components retain their own licenses. Consult the license files in the source trees and Debian package notices.
 
-## Beta 1.1 integration
+## Beta 1.1.1 integration
 
 The kernel archive includes the rear autofocus changes in the Exynos7870 CSIS driver. The BOOT image uses the updated kernel digest. See [autofocus patch](port/af.patch) and [boot packaging](port/mkaf.sh).
 
-[Tablet Settings and system files](port/integration/) use GSettings, logind and feedbackd. GNOME Control Center is the stock Debian package. The [brightness patch](port/brightness.patch) targets gnome-settings-daemon 48.1-1. The calibrated power service runs separately from the packaged binary. WirePlumber advertises camera positions and the rear camera delivers unmirrored video.
+[Tablet Settings and system files](port/integration/) use GSettings, logind and feedbackd. GNOME Control Center is the stock Debian package. GNOME uses the stock automatic brightness service, disabled by default. See the [flashlight driver changes](port/torch-continuous.patch). WirePlumber advertises camera positions and the rear camera delivers unmirrored video.

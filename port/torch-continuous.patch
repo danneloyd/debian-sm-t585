@@ -1,0 +1,168 @@
+--- a/drivers/power/supply/sm5703-charger.c
++++ b/drivers/power/supply/sm5703-charger.c
+@@ -62,7 +62,11 @@
+ /* How often the cell temperature is checked while a supply is present. */
+ #define SM5703_TEMP_POLL_MS		30000
+ 
++#include <linux/leds.h>
+ struct sm5703_charger {
++ struct led_classdev torch;
++ bool torch_on, torch_usb;
++ int torch_request;
+ 	int observed_status, active_ua, candidate;
+ 	bool paused, host_pending, host_blocked, host_active;
+ 	struct device *dev;
+@@ -984,6 +988,113 @@
+ 	return true;
+ }
+ 
++static bool t585_torch_safe(struct sm5703_charger *chg, bool starting)
++{
++	unsigned int st1, st5, mode;
++	int health, temp, ret;
++	union power_supply_propval soc;
++	struct power_supply *fg;
++	struct thermal_zone_device *tz;
++
++	if (READ_ONCE(chg->paused) ||
++	    extcon_get_state(chg->edev, EXTCON_USB_HOST) != 0 ||
++	    extcon_get_state(chg->edev, EXTCON_USB) != 0 ||
++	    sm5703_charger_usb_type(chg) != POWER_SUPPLY_USB_TYPE_UNKNOWN ||
++	    regmap_read(chg->regmap, SM5703_REG_STATUS1, &st1) ||
++	    (st1 & (SM5703_STATUS1_BATOVP | SM5703_STATUS1_OTGFAIL)) ||
++	    regmap_read(chg->regmap, SM5703_REG_STATUS5, &st5) ||
++	    (st5 & SM5703_STATUS5_VBUSOVP) ||
++	    (st5 & SM5703_STATUS5_VBUSOK) || regmap_read(chg->regmap, SM5703_REG_STATUS4, &st5) || (st5 & 3) ||
++	    regmap_read(chg->regmap, SM5703_REG_CNTL, &mode) ||
++	    (mode & SM5703_CNTL_OPERATION_MODE_MASK) !=
++	     (starting ? SM5703_CNTL_OPERATION_MODE_CHARGING_OFF :
++			 SM5703_CNTL_OPERATION_MODE_FLASH_BOOST) ||
++	    sm5703_charger_get_health(chg, &health) ||
++	    health != POWER_SUPPLY_HEALTH_GOOD)
++		return false;
++	tz = thermal_zone_get_zone_by_name("battery-thermal");
++	if (IS_ERR(tz) || thermal_zone_get_temp(tz, &temp) ||
++	    temp < 15000 || temp >= 40000)
++		return false;
++	fg = power_supply_get_by_name("sm5703-fuelgauge");
++	if (!fg)
++		return false;
++	ret = power_supply_get_property(fg, POWER_SUPPLY_PROP_CAPACITY, &soc);
++	power_supply_put(fg);
++	return !ret && soc.intval >= 15;
++}
++
++
++/* Only the existing charger worker may change boost ownership. */
++static void torch_request(struct led_classdev *led, enum led_brightness level)
++{
++ struct sm5703_charger *c = container_of(led, struct sm5703_charger, torch);
++ if (READ_ONCE(c->paused)) return;
++ WRITE_ONCE(c->torch_request, level);
++ mod_delayed_work(system_freezable_power_efficient_wq, &c->temp_work, 0);
++}
++static enum led_brightness torch_read(struct led_classdev *led)
++{
++ struct sm5703_charger *c = container_of(led, struct sm5703_charger, torch);
++ return READ_ONCE(c->torch_on);
++}
++static void torch_stop(struct sm5703_charger *c)
++{
++ int err;
++ WRITE_ONCE(c->torch_request, 0);
++ err = regmap_update_bits(c->regmap, SM5703_REG_FLEDCNTL1, 3, 0);
++ if ((!c->torch_usb && sm5703_charger_enable(c, false)) || err) {
++  dev_err_ratelimited(c->dev, "torch shutdown failed\n");
++  return;
++ }
++ WRITE_ONCE(c->torch_on, false);
++}
++/* Use the active charging path for movie mode. Never start boost with VBUS. */
++static bool torch_charge_ok(struct sm5703_charger *c)
++{
++ unsigned int mode, faults;
++ return c->active_ua && !READ_ONCE(c->paused) &&
++        !c->host_active && !c->host_pending &&
++        extcon_get_state(c->edev, EXTCON_USB_HOST) == 0 &&
++        t585_target(c) == c->active_ua && !t585_readback(c, c->active_ua) &&
++        !regmap_read(c->regmap, SM5703_REG_CNTL, &mode) &&
++        (mode & SM5703_CNTL_OPERATION_MODE_MASK) == SM5703_CNTL_OPERATION_MODE_CHARGING_ON &&
++        !regmap_read(c->regmap, SM5703_REG_STATUS4, &faults) && !(faults & 3);
++}
++static bool torch_poll(struct sm5703_charger *c)
++{
++ unsigned int v;
++ if (c->torch_on) {
++  if (!READ_ONCE(c->torch_request) || regmap_read(c->regmap, SM5703_REG_FLEDCNTL1, &v) ||
++      (v & 3) != 1 ||
++      regmap_read(c->regmap, 0x17, &v) || (v & 31) != 2 ||
++      !(c->torch_usb ? torch_charge_ok(c) : t585_torch_safe(c, false)))
++   torch_stop(c);
++  return c->torch_on && !c->torch_usb;
++ }
++ if (!READ_ONCE(c->torch_request)) return false;
++ c->torch_usb = !!c->active_ua;
++ if (c->host_active || c->host_pending ||
++     !(c->torch_usb ? torch_charge_ok(c) : t585_torch_safe(c, true))) {
++  WRITE_ONCE(c->torch_request, 0);
++  return false;
++ }
++ /* Movie mode only, 30 mA, 4.5 V boost. */
++ WRITE_ONCE(c->torch_on, true);
++ if (regmap_update_bits(c->regmap, SM5703_REG_FLEDCNTL1, 3, 0) ||
++     regmap_update_bits(c->regmap, 0x17, 31, 2) ||
++     regmap_read(c->regmap, 0x17, &v) || (v & 31) != 2 ||
++     regmap_update_bits(c->regmap, SM5703_REG_FLEDCNTL6, 15, 5) ||
++     regmap_read(c->regmap, SM5703_REG_FLEDCNTL6, &v) || (v & 15) != 5 ||
++     (c->torch_usb ? !torch_charge_ok(c) : ( !t585_torch_safe(c, true) ||
++     regmap_update_bits(c->regmap, SM5703_REG_CNTL, SM5703_CNTL_OPERATION_MODE_MASK,
++                        SM5703_CNTL_OPERATION_MODE_FLASH_BOOST) ||
++     !t585_torch_safe(c, false))) ||
++     regmap_update_bits(c->regmap, SM5703_REG_FLEDCNTL1, 3, 1))
++  torch_stop(c);
++ return !c->torch_usb;
++}
++
+ static void t585_poll(struct work_struct *work)
+ {
+ 	struct sm5703_charger *chg = container_of(to_delayed_work(work),
+@@ -991,7 +1102,9 @@
+ 	int status, target = t585_target(chg);
+ 	int old = chg->active_ua;
+ 
+-	if (t585_host(chg)) {
++	if (torch_poll(chg)) {
++		target = 0;
++	} else if (t585_host(chg)) {
+ 		target = 0;
+ 	} else if (!target || target != old) {
+ 		if (old || !chg->temp_blocked)
+@@ -1033,9 +1146,10 @@
+ {
+ 	WRITE_ONCE(chg->paused, true);
+ 	cancel_delayed_work_sync(&chg->temp_work);
+-	if (chg->host_active)
+-		t585_host_off(chg);
+-	chg->host_pending = false;
++	WRITE_ONCE(chg->torch_request, 0);
++ if (chg->torch_on) torch_stop(chg);
++ if (chg->host_active) t585_host_off(chg);
++ chg->host_pending = false;
+ 	t585_stop(chg);
+ 	chg->candidate = 0;
+ }
+@@ -1121,7 +1235,13 @@
+ 	ret = devm_delayed_work_autocancel(chg->dev, &chg->temp_work, t585_poll);
+ 	if (ret)
+ 		return ret;
+-	ret = devm_add_action_or_reset(chg->dev, t585_release, chg);
++	chg->torch.name = "rear:white:torch";
++ chg->torch.max_brightness = 1;
++ chg->torch.brightness_set = torch_request;
++ chg->torch.brightness_get = torch_read;
++ if (devm_led_classdev_register(chg->dev, &chg->torch))
++  dev_warn(chg->dev, "torch unavailable\n");
++ ret = devm_add_action_or_reset(chg->dev, t585_release, chg);
+ 	if (ret)
+ 		return ret;
+ 	chg->extcon_nb.notifier_call = t585_cable;

@@ -11,5 +11,5 @@ orientation-lock=false
 [org.gnome.shell.keybindings]
 toggle-overview=['XF86HomePage']
 [org.gnome.shell]
-enabled-extensions=['tablet-keys@t585.local','tablet-feedback@t585.local']
+enabled-extensions=['tablet-keys@t585.local','tablet-feedback@t585.local','torch@t585.local']
 favorite-apps=['org.gnome.Nautilus.desktop','chromium.desktop','org.gnome.Software.desktop','org.gnome.Console.desktop','org.gnome.Settings.desktop']

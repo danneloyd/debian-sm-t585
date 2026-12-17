@@ -1,7 +1,7 @@
-![Debian 13 with Linux 7.3.8 and GNOME 48 on the Samsung Galaxy Tab A 10.1 SM-T585, ARM64 Beta 1.1](banner.svg)
+![Debian 13 with Linux 7.3.8 and GNOME 48 on the Samsung Galaxy Tab A 10.1 SM-T585, ARM64 Beta 1.1.1](banner.svg)
 
 <p align="center">
-  <a href="https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1.1"><strong>Download Beta 1.1</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1.1.1"><strong>Download Beta 1.1.1</strong></a> &nbsp; · &nbsp;
   <a href="#hardware-status">Hardware</a> &nbsp; · &nbsp;
   <a href="#installation">Installation</a> &nbsp; · &nbsp;
   <a href="#credits-and-sources">Credits</a>
@@ -9,16 +9,16 @@
 
 Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 
-**Beta 1.1** · Tested on the **SM-T585 rev06, 16 GB**.
+**Beta 1.1.1** · Target device the **SM-T585 rev06, 16 GB**.
 
 
 ## Hardware status
 
-![40 features — 31 working, 3 partial, 6 unavailable](hardware-status.svg)
+![41 features — 33 working, 3 partial, 5 unavailable](hardware-status.svg)
 
 
 <details>
-<summary><strong>Show all 40 features</strong></summary>
+<summary><strong>Show all 41 features</strong></summary>
 
 | Feature | Status |
 |---|---|
@@ -44,12 +44,12 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 | Speakers | 🟢 Working |
 | 3.5 mm headphone jack | 🟢 Working |
 | Built-in microphone | 🟢 Working |
-| Wired headset microphone | 🟠 Not working |
+| Wired headset microphone | 🔴 Not working |
 | Rear camera | 🟢 Working |
 | Front camera | 🟢 Working |
 | Rear autofocus | 🟢 Working |
 | MFC (hardware video) | 🟡 Partial |
-| Flashlight | 🔴 Unavailable |
+| Flashlight | 🟢 Working |
 | Accelerometer | 🟢 Working |
 | Ambient light sensor | 🟢 Working |
 | Magnetic cover sensor | 🟢 Working |
@@ -88,7 +88,7 @@ Both cameras support rotation. Rear autofocus was tested with nearby text and di
 [Download recovery image (.img)](https://xdaforums.com/attachments/twrp-3-7-0_9-0-gtaxllte_13-_unofficial-20250312-b2-img.6206645/) · [Download Odin package (.tar)](https://xdaforums.com/attachments/twrp-3-7-0_9-0-gtaxllte_13-_unofficial-20250312-b2-tar.6206643/)
 
 1. **Prepare the tablet.** Charge it to at least 50%. You need an unlocked bootloader and working TWRP recovery.
-2. **Prepare the PC.** Install [Python 3](https://www.python.org/downloads/). Download [the Beta 1.1 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1.1/SM-T585-Debian13-GNOME-Beta1.1.zip) and extract it on your PC. **Do not flash the ZIP in TWRP.**
+2. **Prepare the PC.** Install [Python 3](https://www.python.org/downloads/). Download [the Beta 1.1.1 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1.1.1/SM-T585-Debian13-GNOME-Beta1.1.1.zip) and extract it on your PC. **Do not flash the ZIP in TWRP.**
 3. **Set up ADB.** Download and extract [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools). On Windows, copy the files inside `platform-tools` into the folder containing `install.py` so that `adb.exe` is next to it. On Linux, make sure `adb` is on your PATH.
 4. **Connect the tablet.** Boot into TWRP and stay on its main screen. Connect the tablet to your PC with a USB data cable. Disconnect other Android devices.
 5. **Start the installer.** On the PC, open a terminal in the folder containing `install.py`. On Windows 11, right-click an empty area in that folder and choose **Open in Terminal**. Run the command below only when ready to erase. After the checks, installation starts **without another prompt**.
@@ -118,18 +118,18 @@ If installation fails, stay in TWRP and save the error message. See [troubleshoo
 <details>
 <summary><strong>Verify the download before installing</strong></summary>
 
-Compare the ZIP with the [published SHA-256](SM-T585-Debian13-GNOME-Beta1.1.zip.sha256). On Linux, save the checksum file alongside the ZIP first.
+Compare the ZIP with the [published SHA-256](SM-T585-Debian13-GNOME-Beta1.1.1.zip.sha256). On Linux, save the checksum file alongside the ZIP first.
 
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash .\SM-T585-Debian13-GNOME-Beta1.1.zip -Algorithm SHA256
+Get-FileHash .\SM-T585-Debian13-GNOME-Beta1.1.1.zip -Algorithm SHA256
 ```
 
 **Linux**
 
 ```sh
-sha256sum -c SM-T585-Debian13-GNOME-Beta1.1.zip.sha256
+sha256sum -c SM-T585-Debian13-GNOME-Beta1.1.1.zip.sha256
 ```
 
 To check the extracted files without connecting the tablet, run `python install.py --check`. Expect **Image verified**. The installation command already performs this check.
@@ -142,6 +142,8 @@ To check the extracted files without connecting the tablet, run `python install.
 <summary><strong>Tablet Settings, buttons and charging</strong></summary>
 
 Open **Tablet Settings** from the app grid to control the magnetic cover and vibration. Keyboard taps and notification banners have separate switches. No administrator password is needed.
+
+Open **Quick Settings → Flashlight** to toggle the rear LED. It stays on past one minute, so switch it off after use.
 
 For automatic brightness, open **Settings → Power**. It is off by default.
 
