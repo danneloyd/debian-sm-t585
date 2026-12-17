@@ -1,24 +1,27 @@
-## Install Debian 13 with GNOME
+## Installation
 
-**Samsung Galaxy Tab A 10.1 LTE (2016) · SM-T585 rev06 · Original 16 GB layout only**
-
-[Download the Beta 1 installer ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1/SM-T585-Debian13-GNOME-Beta1.zip) · [SHA-256](https://github.com/danneloyd/debian-sm-t585/blob/main/SM-T585-Debian13-GNOME-Beta1.zip.sha256) · [Hardware status](https://github.com/danneloyd/debian-sm-t585#hardware-status)
+**Supported tablet** · Samsung Galaxy Tab A 10.1 LTE (2016), **SM-T585 rev06**, original 16 GB layout. Check the revision yourself. The installer cannot detect it.
 
 > [!WARNING]
-> Installation replaces the current system and **erases all internal user data**. Back up your files off the tablet first. There is no automatic rollback. **Do not flash the ZIP in TWRP.**
+> Installing Debian replaces your current system and **erases all internal user data**. Back up your files to another device and make sure you can restore your previous system. There is no automatic rollback.
 
-1. **Prepare the tablet.** Confirm the model and revision, charge to at least 50% and make sure the bootloader is unlocked and TWRP works.
-2. **Prepare the PC.** Install [Python 3](https://www.python.org/downloads/) and add [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) to PATH. Extract the entire `SM-T585-Debian13-GNOME-Beta1.zip` on your PC.
-3. **Connect the tablet.** Boot into TWRP and connect it to the PC with a USB data cable. Disconnect other Android devices.
-4. **Start installation.** Open a terminal in the folder containing `install.py`. The command below checks the image and device, then erases user data **without another prompt**.
+1. **Prepare the tablet.** Charge it to at least 50%. You need an unlocked bootloader and working TWRP recovery.
+2. **Prepare the PC.** Install [Python 3](https://www.python.org/downloads/). Download [the Beta 1 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1/SM-T585-Debian13-GNOME-Beta1.zip) and extract it on your PC. **Do not flash the ZIP in TWRP.**
+3. **Set up ADB.** Download and extract [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools). On Windows, copy the files inside `platform-tools` into the folder containing `install.py` so that `adb.exe` is next to it. On Linux, make sure `adb` is on your PATH.
+4. **Connect the tablet.** Boot into TWRP and stay on its main screen. Connect the tablet to your PC with a USB data cable. Disconnect other Android devices.
+5. **Start the installer.** On the PC, open a terminal in the folder containing `install.py`. On Windows 11, right-click an empty area in that folder and choose **Open in Terminal**. Run the command below only when ready to erase. After the checks, installation starts **without another prompt**.
 
 ```sh
 python install.py --erase-userdata
 ```
 
-Keep USB connected after **64 /64**. Verification can take several minutes. When you see **Installed and verified**, select **Reboot → System** in TWRP and follow the GNOME setup wizard.
+If `python` is not found, replace it with `py -3` on Windows or `python3` on Linux.
 
-If installation fails, stay in TWRP and save the error message. See the [installation guide and troubleshooting tips](https://github.com/danneloyd/debian-sm-t585#installation).
+**Keep USB connected** after **64 /64**. Verification can take several minutes. Wait for **Installed and verified**, then tap **Reboot → System** in TWRP. Follow the GNOME setup wizard to create your account.
+
+If installation fails, stay in TWRP and save the error message. See [troubleshooting](https://github.com/danneloyd/debian-sm-t585#troubleshooting).
+
+[SHA-256](https://github.com/danneloyd/debian-sm-t585/blob/main/SM-T585-Debian13-GNOME-Beta1.zip.sha256) · [Hardware status](https://github.com/danneloyd/debian-sm-t585#hardware-status)
 
 ### For developers
 

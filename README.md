@@ -136,27 +136,35 @@ Expand a section for test results. *Italics show what we plan to work on next.*
 
 ## Installation
 
-**Before you start** · SM-T585 rev06 with the original 16 GB layout, unlocked bootloader, working TWRP and at least 50% battery. Check the revision yourself. The installer cannot detect it.
+**Supported tablet** · Samsung Galaxy Tab A 10.1 LTE (2016), **SM-T585 rev06**, original 16 GB layout. Check the revision yourself. The installer cannot detect it.
 
 > [!WARNING]
-> This replaces your system and **erases all internal user data**. Back up your files off the tablet and make sure you can restore your previous system. There is no automatic rollback.
+> Installing Debian replaces your current system and **erases all internal user data**. Back up your files to another device and make sure you can restore your previous system. There is no automatic rollback.
 
-1. **On your PC**, install [Python 3](https://www.python.org/downloads/) and add [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) to PATH. Download [the Beta 1 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1/SM-T585-Debian13-GNOME-Beta1.zip) and extract it. Do not flash the ZIP in TWRP.
-2. **On the tablet**, boot into TWRP and connect it to the PC with a USB data cable. Disconnect other Android devices.
-3. **Open a terminal** in the folder containing `install.py`. Run the command below only when ready to erase. It checks the image and device, then starts writing **without another prompt**.
+1. **Prepare the tablet.** Charge it to at least 50%. You need an unlocked bootloader and working TWRP recovery.
+2. **Prepare the PC.** Install [Python 3](https://www.python.org/downloads/). Download [the Beta 1 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1/SM-T585-Debian13-GNOME-Beta1.zip) and extract it on your PC. **Do not flash the ZIP in TWRP.**
+3. **Set up ADB.** Download and extract [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools). On Windows, copy the files inside `platform-tools` into the folder containing `install.py` so that `adb.exe` is next to it. On Linux, make sure `adb` is on your PATH.
+4. **Connect the tablet.** Boot into TWRP and stay on its main screen. Connect the tablet to your PC with a USB data cable. Disconnect other Android devices.
+5. **Start the installer.** On the PC, open a terminal in the folder containing `install.py`. On Windows 11, right-click an empty area in that folder and choose **Open in Terminal**. Run the command below only when ready to erase. After the checks, installation starts **without another prompt**.
 
 ```sh
 python install.py --erase-userdata
 ```
 
-Keep USB connected even after **64 /64**. When you see **Installed and verified**, tap **Reboot → System** in TWRP. Follow the GNOME setup wizard to create your account.
+If `python` is not found, replace it with `py -3` on Windows or `python3` on Linux.
+
+**Keep USB connected** after **64 /64**. Verification can take several minutes. Wait for **Installed and verified**, then tap **Reboot → System** in TWRP. Follow the GNOME setup wizard to create your account.
+
+If installation fails, stay in TWRP and save the error message. See [troubleshooting](https://github.com/danneloyd/debian-sm-t585#troubleshooting).
+
+### Troubleshooting
 
 <details>
-<summary><strong>Need help with Python, ADB or an installation error?</strong></summary>
+<summary><strong>Python, ADB and installation errors</strong></summary>
 
 - **Python not found** — Try `py -3` on Windows or `python3` on Linux in place of `python`.
-- **ADB not found** — Add the extracted `platform-tools` folder to PATH and reopen the terminal. On Windows you can also copy the contents of `platform-tools` next to `install.py`.
-- **Tablet not detected** — Run `adb devices`. Look for a single device in `recovery` state. Check TWRP, the cable and USB drivers.
+- **ADB not found** — On Windows, check that `adb.exe` and its DLLs are next to `install.py`. On Linux, check your PATH and reopen the terminal.
+- **Tablet not detected** — In Windows PowerShell, run `.\adb.exe devices` from the installer folder. On Linux, run `adb devices`. Look for a single device in `recovery` state. Check TWRP, the cable and USB drivers.
 - **Installation stopped** — Stay in TWRP and save the error message. Check the connection and verify the download. Never bypass a model or partition check.
 
 </details>
@@ -181,6 +189,8 @@ sha256sum -c SM-T585-Debian13-GNOME-Beta1.zip.sha256
 To check the extracted files without connecting the tablet, run `python install.py --check`. Expect **Image verified**. The installation command already performs this check.
 
 </details>
+
+### Using Debian
 
 <details>
 <summary><strong>First boot, buttons and charging</strong></summary>
