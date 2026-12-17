@@ -44,7 +44,7 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 | Speakers | 🟢 Working |
 | 3.5 mm headphone jack | 🟢 Working |
 | Built-in microphone | 🟢 Working |
-| Wired headset microphone | 🔴 Not working |
+| Wired headset microphone | 🔴 Unavailable |
 | Rear camera | 🟢 Working |
 | Front camera | 🟢 Working |
 | Rear autofocus | 🟢 Working |
