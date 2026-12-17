@@ -1,14 +1,24 @@
-# Debian 13 on the Galaxy Tab A 10.1 LTE
+![Debian 13 with GNOME 48 on the Samsung Galaxy Tab A 10.1 SM-T585, ARM64 Beta 1](banner.svg)
 
-**Samsung SM-T585 · rev06 · Beta 1**  
-Native ARM64 Linux with GNOME 48 on Wayland. Debian boots from internal storage through U-Boot. You can set up your own account, connect to Wi-Fi and use the tablet without a physical keyboard.
+<p align="center">
+  <a href="https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1"><strong>Download Beta 1</strong></a> &nbsp; · &nbsp;
+  <a href="#hardware-status">Hardware</a> &nbsp; · &nbsp;
+  <a href="#installation">Installation</a> &nbsp; · &nbsp;
+  <a href="#roadmap">Roadmap</a> &nbsp; · &nbsp;
+  <a href="#credits-and-sources">Credits</a>
+</p>
 
-[**Download Beta 1**](https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1) · [Hardware](#hardware-status) · [Install](#installation) · [Roadmap](#roadmap) · [Credits](#credits-and-sources) · [Build notes](SOURCES.md)
+## Debian on the Galaxy Tab A
 
-> [!WARNING]
-> Installation replaces **BOOT** and **erases USERDATA**, including internal shared storage. This is a single-boot installation. Back up your files and prepare a recovery plan first. **Do not flash the ZIP in TWRP.**
+This project brings native Debian to the **Samsung Galaxy Tab A 10.1 LTE (2016)**. The goal is to support the whole tablet, from everyday touch controls to the cellular modem and GPS, through the standard GNOME desktop.
 
-## Tested device
+Beta 1 boots from internal storage. Create your account on the touchscreen, connect to Wi-Fi, pair a Bluetooth mouse or headphones and install apps through GNOME Software.
+
+> [!NOTE]
+> **Tested on one SM-T585 rev06 with 16 GB of storage.** LTE and GPS are planned for later. For now, use Wi-Fi for internet access. Installation erases internal user data. Read the [installation guide](#installation) before you start.
+
+<details>
+<summary><strong>Test device and software versions</strong></summary>
 
 | | Test unit |
 |---|---|
@@ -18,96 +28,122 @@ Native ARM64 Linux with GNOME 48 on Wayland. Debian boots from internal storage 
 | Display | 10.1-inch touchscreen · 1920 × 1200 |
 | Software | Debian 13 Trixie · Linux 7.3.8 custom build · GNOME Shell 48.7 · GDM |
 
-One physical tablet was tested. **SM-T580, other revisions and modified partition layouts are untested.** The installer checks the model and partition layout but cannot establish board revision. Do not bypass these checks.
+</details>
 
 ## Hardware status
 
-[System](#system-and-storage) · [Display](#display-and-input) · [Wireless](#connectivity) · [Audio](#audio) · [Cameras](#cameras-and-video) · [Sensors](#sensors-and-feedback) · [Power](#power-and-sleep)
+| At a glance | Beta 1 |
+|---|---|
+| 🟢 Working | Touch, graphics, rotation, Wi-Fi, Bluetooth, speakers, headphones, built-in microphone, eMMC, microSD and USB OTG |
+| 🟡 Partial | Camera features, automatic brightness, video acceleration, screen wake and sleep |
+| 🔴 Unavailable | LTE, GPS, rear autofocus in apps, wired headset microphone, flashlight and deep sleep |
 
-**✅ Working** means the listed use was tested. **🟡 Partial** means a limitation affects everyday use. **❌ Unavailable** means the feature cannot be used in Beta 1. **⚪ Untested** means we lack a reliable result.
+**Expand a section** for component models, test results and plans. Gray means untested. The tables combine development tests and the clean Beta 1 install. Chip names come from the [device tree](port/board.dts).
 
-These results cover one tablet across development and a clean Beta 1 install. The clean install reached GNOME Initial Setup and the desktop. Some peripheral tests predate the final wipe. Chip names follow the [shipped device tree](port/board.dts). Plans describe priorities, with no release dates.
+<details>
+<summary><strong>System and storage</strong> — Boot, CPU, RAM, eMMC, microSD and USB</summary>
 
-### System and storage
+| Component | Beta 1 | Test results and plans |
+|---|---|---|
+| **Boot · U-Boot** | 🟢 Working | Boots Debian directly from eMMC. No SD card or PC needed after installation. *Document the build process.* |
+| **CPU · Exynos 7870** | 🟢 Working | Eight Cortex-A53 cores with dynamic clock scaling up to 1,586 MHz. |
+| **RAM · 2 GB** | 🟢 Working | GNOME runs with 1 GiB of zstd-compressed zram swap configured. Heavy browser tabs still compete for RAM. *Monitor memory pressure.* |
+| **Internal eMMC · 16 GB** | 🟢 Working | The installer expands the ext4 root to fill USERDATA, about 10.85 GiB before filesystem overhead. Other Samsung partitions remain separate. |
+| **microSD · MMC2** | 🟢 Working | Insertion, mounting and safe eject tested in Files and Disks. Remove and reinsert after eject. |
+| **USB OTG · DWC3** | 🟢 Working | A USB flash drive mounted and ejected through an OTG adapter. Other USB device classes remain untested. |
+| **USB to PC** | 🟢 Working | Serial login in Debian and ADB in TWRP. The serial connection requires a Debian login. MTP file transfer is unverified. |
+| **Recovery · TWRP** | 🟢 Working | Recovery remains accessible independently of Debian. No automatic rollback. |
 
-| Component | Beta 1 | Tested behavior and limits | Next step |
-|---|---|---|---|
-| Boot · U-Boot | ✅ Working | Boots Debian directly from eMMC. No SD card or PC needed after installation. | Document the build process. |
-| CPU · Exynos 7870 | ✅ Working | Eight Cortex-A53 cores with dynamic clock scaling up to 1,586 MHz. | Keep the tested limit. |
-| RAM · 2 GB | ✅ Working | GNOME runs with 1 GiB of zstd-compressed zram swap configured. Heavy browser tabs still compete for RAM. | Monitor memory pressure. |
-| Internal eMMC · 16 GB | ✅ Working | The installer expands the ext4 root to fill USERDATA, about 10.85 GiB before filesystem overhead. Other Samsung partitions remain separate. | Keep the stock layout. |
-| microSD · MMC2 | ✅ Working | Insertion, mounting and safe eject tested in Files and Disks. Remove and reinsert after eject. | No change planned. |
-| USB OTG · DWC3 | ✅ Working | A USB flash drive mounted and ejected through an OTG adapter. | Other USB device classes remain untested. |
-| USB to PC | ✅ Working | Serial login in Debian and ADB in TWRP. The serial connection requires a Debian login. | No MTP file transfer promised. |
-| Recovery · TWRP | ✅ Working | Recovery remains accessible independently of Debian. No automatic rollback. | Keep recovery separate. |
+</details>
 
-### Display and input
+<details>
+<summary><strong>Display and input</strong> — LCD, brightness, graphics, touch and buttons</summary>
 
-| Component | Beta 1 | Tested behavior and limits | Next step |
-|---|---|---|---|
-| LCD · BOE HX8279D | ✅ Working | Native 1920 × 1200 landscape and 1200 × 1920 portrait through Exynos DECON and MIPI DSI. | No change planned. |
-| Backlight | ✅ Working | The GNOME brightness slider controls the panel. Automatic brightness is listed under Sensors. | Keep manual control available. |
-| GPU · Mali-T830 | ✅ Working | Panfrost drives the GNOME Wayland desktop. Chromium worked in normal browsing. Video decoding uses a separate hardware block. | Track rendering regressions. |
-| Touchscreen · ST STMFTS | ✅ Working | Touch coordinates follow screen rotation. GNOME’s simulated secondary click is enabled by default. | No change planned. |
-| Home and volume keys | ✅ Working | Home opens Overview or wakes a blank screen. Volume keys adjust audio. | No change planned. |
-| Capacitive keys | ✅ Working | Left toggles the GNOME keyboard through the bundled extension. Right sends Back in apps that handle it. | Recheck the extension after GNOME upgrades. |
-| On-screen keyboard | ✅ Working | Available during account setup, login and desktop use. | Keep the native GNOME keyboard. |
+| Component | Beta 1 | Test results and plans |
+|---|---|---|
+| **LCD · BOE HX8279D** | 🟢 Working | Native 1920 × 1200 landscape and 1200 × 1920 portrait through Exynos DECON and MIPI DSI. |
+| **Backlight** | 🟢 Working | The GNOME brightness slider controls the panel. Automatic brightness is listed under Sensors. |
+| **GPU · Mali-T830** | 🟢 Working | Panfrost drives the GNOME Wayland desktop. Chromium worked in normal browsing. Video decoding uses a separate hardware block. *Track rendering regressions.* |
+| **Touchscreen · ST STMFTS** | 🟢 Working | Touch coordinates follow screen rotation. GNOME’s simulated secondary click is enabled by default. |
+| **Home and volume keys** | 🟢 Working | Home opens Overview or wakes a blank screen. Volume keys adjust audio. |
+| **Capacitive keys** | 🟢 Working | Left toggles the GNOME keyboard through the bundled extension. Right sends Back in apps that handle it. *Recheck the extension after GNOME upgrades.* |
+| **On-screen keyboard** | 🟢 Working | Available during account setup, login and desktop use. |
 
-### Connectivity
+</details>
 
-| Component | Beta 1 | Tested behavior and limits | Next step |
-|---|---|---|---|
-| Wi-Fi · Qualcomm QCA9377 | ✅ Working | The ath10k SDIO driver and NetworkManager provide Wi-Fi through GNOME Settings. Reconnection tested. | No change planned. |
-| Bluetooth · QCA9377 | ✅ Working | BlueZ uses the tablet’s factory address from EFS. A Logitech M650 L mouse reconnected after reboot. | Monitor reconnection after suspend. |
-| Bluetooth audio | ✅ Working | Sony WH-CH520 headphone playback verified. | Call audio and headset microphone remain untested. |
-| LTE / SIM | ❌ Unavailable | The LTE model runs Debian, but the image has no working cellular modem integration. No mobile data, calls or SMS. | Outside current scope. |
-| GPS / GNSS | ❌ Unavailable | No working receiver integration for satellite positioning in this image. | Outside current scope. |
+<details>
+<summary><strong>Connectivity</strong> — Wi-Fi, Bluetooth, LTE and GPS</summary>
 
-### Audio
+| Component | Beta 1 | Test results and plans |
+|---|---|---|
+| **Wi-Fi · Qualcomm QCA9377** | 🟢 Working | The ath10k SDIO driver and NetworkManager provide Wi-Fi through GNOME Settings. Reconnection tested. |
+| **Bluetooth · QCA9377** | 🟢 Working | BlueZ uses the tablet’s factory address from EFS. A Logitech M650 L mouse reconnected after reboot. *Monitor reconnection after suspend.* |
+| **Bluetooth audio** | 🟢 Working | Sony WH-CH520 headphone playback verified. Call audio and headset microphone remain untested. |
+| **LTE / SIM** | 🔴 Unavailable | The LTE model runs Debian, but the image has no working cellular modem integration. No mobile data, calls or SMS. *Longer term, bring up the modem and test SIM detection and mobile data first.* |
+| **GPS / GNSS** | 🔴 Unavailable | No working receiver integration for satellite positioning in this image. *Longer term, bring up the receiver and verify a satellite fix in Linux.* |
 
-| Component | Beta 1 | Tested behavior and limits | Next step |
-|---|---|---|---|
-| Internal speakers · Realtek RT5659 audio path | ✅ Working | Playback tested with sound samples and browser video. | No change planned. |
-| 3.5 mm headphone output | ✅ Working | Plugging in headphones switches output automatically. Unplugging restores speakers. | No change planned. |
-| Built-in microphone | ✅ Working | Input level responded to sound. Also used with wired headphones connected. | No change planned. |
-| Wired headset microphone | ❌ Unavailable | The tested four-contact headset was detected as headphones. Its microphone was not selected. | Investigate jack detection with another headset. |
+</details>
 
-### Cameras and video
+<details>
+<summary><strong>Audio</strong> — Speakers, headphones and microphones</summary>
 
-| Component | Beta 1 | Tested behavior and limits | Next step |
-|---|---|---|---|
-| Rear camera · Samsung S5K4H5YC | 🟡 Partial | GNOME Camera preview works. Mirroring and portrait orientation corrected. YUYV output at 640 × 480 and 800 × 600. | Check saved photos in all four orientations. |
-| Front camera · Hynix SR259 | 🟡 Partial | Preview rotates with the display. Same two YUYV sizes. Side bars in portrait preserve the frame. | Check saved photos and video calls. |
-| Rear autofocus · DW9807 | 🟡 Partial | Manual lens movement changed measured sharpness. The driver accepts lens positions, but no automatic focus loop selects one. | Investigate contrast-based autofocus. |
-| Browser camera access | 🟡 Partial | Chromium displayed a preview, but switching cameras produced intermittent errors. | Retest both cameras with WebRTC. |
-| H.264 decoding · Samsung MFC v10 | ✅ Working | GStreamer decoded 60 of 60 frames at 720p through the hardware decoder with zero drops. | Test longer clips and other formats. |
-| Chromium video playback | 🟡 Partial | H.264 played in software. The MFC block stayed idle during the browser test. | Evaluate browser support for the available decoder interface. |
-| Hardware video encoding | ⚪ Untested | The MFC encoder device is present. End-to-end recording with hardware encoding has not been verified. | Verify separately from decoding. |
-| Flashlight · SM5703 | ❌ Unavailable | A prototype worked on battery with a 60-second timeout. The flash shares power management with charging and OTG. Disabled in Beta 1. | Deferred until USB and charging behavior can be validated. |
+| Component | Beta 1 | Test results and plans |
+|---|---|---|
+| **Internal speakers · Realtek RT5659 audio path** | 🟢 Working | Playback tested with sound samples and browser video. |
+| **3.5 mm headphone output** | 🟢 Working | Plugging in headphones switches output automatically. Unplugging restores speakers. |
+| **Built-in microphone** | 🟢 Working | Input level responded to sound. Also used with wired headphones connected. |
+| **Wired headset microphone** | 🔴 Unavailable | The tested four-contact headset was detected as headphones. Its microphone was not selected. *Investigate jack detection with another headset.* |
 
-### Sensors and feedback
+</details>
 
-| Component | Beta 1 | Tested behavior and limits | Next step |
-|---|---|---|---|
-| Accelerometer · ST LIS2HH12 | ✅ Working | GNOME rotates the desktop using the corrected sensor axes. A tablet-mode service keeps rotation available. | Watch for the rotation toggle disappearing during long sessions. |
-| Ambient light · Capella CM3323 | 🟡 Partial | Responds to light, but brightness changes were inconsistent. Automatic brightness defaults to off. | Tune the response before enabling it by default. |
-| Magnetic cover · Hall sensor | 🟡 Partial | The driver reports cover events. GNOME has no configured cover action in this image. | Deferred pending desktop integration. |
-| Vibration motor | 🟡 Partial | A test pulse worked through the regulator driver. GNOME notifications do not trigger vibration. | No custom feedback service planned. |
+<details>
+<summary><strong>Cameras and video</strong> — Both cameras, autofocus, MFC and flash</summary>
 
-### Power and sleep
+| Component | Beta 1 | Test results and plans |
+|---|---|---|
+| **Rear camera · Samsung S5K4H5YC** | 🟡 Partial | GNOME Camera preview works. Mirroring and portrait orientation corrected. YUYV output at 640 × 480 and 800 × 600. *Check saved photos in all four orientations.* |
+| **Front camera · Hynix SR259** | 🟡 Partial | Preview rotates with the display. Same two YUYV sizes. Side bars in portrait preserve the frame. *Check saved photos and video calls.* |
+| **Rear autofocus · DW9807** | 🟡 Partial | Manual lens movement changed measured sharpness. The driver accepts lens positions, but no automatic focus loop selects one. *Investigate contrast-based autofocus.* |
+| **Browser camera access** | 🟡 Partial | Chromium displayed a preview, but switching cameras produced intermittent errors. *Retest both cameras with WebRTC.* |
+| **H.264 decoding · Samsung MFC v10** | 🟢 Working | GStreamer decoded 60 of 60 frames at 720p through the hardware decoder with zero drops. *Test longer clips and other formats.* |
+| **Chromium video playback** | 🟡 Partial | H.264 played in software. The MFC block stayed idle during the browser test. *Evaluate browser support for the available decoder interface.* |
+| **Hardware video encoding** | ⚪ Untested | The MFC encoder device is present. End-to-end recording with hardware encoding has not been verified. *Verify separately from decoding.* |
+| **Flashlight · SM5703** | 🔴 Unavailable | A prototype worked on battery with a 60-second timeout. The flash shares power management with charging and OTG. Disabled in Beta 1. *Deferred until USB and charging behavior can be validated.* |
 
-| Component | Beta 1 | Tested behavior and limits | Next step |
-|---|---|---|---|
-| Battery gauge · SM5703 | ✅ Working | GNOME shows battery percentage and charging status. The board specifies 7,300 mAh design capacity. Actual capacity depends on battery condition. | No change planned. |
-| Wall charging · SM5703 | ✅ Working | Stable charging observed with a 5 V / 2 A adapter while awake or screen-locked. | Repeat over longer charging sessions. |
-| Charging from a PC | 🟡 Partial | A USB port may supply less power than the running tablet consumes. Battery level can fall under load. | Measure across different ports and loads. |
-| Power button | ✅ Working | On battery it requests light sleep. On external power it locks and blanks the screen so charging can continue. | Keep this behavior while suspend pauses charging. |
-| Screen wake | 🟡 Partial | Home and Power wake the blank display. Touch wake is unreliable. Automatic idle blanking is disabled. | Investigate touch wake. |
-| Light sleep · s2idle | 🟡 Partial | Short suspend and resume worked. Charging pauses during real suspend. Overnight battery drain is unknown. | Measure overnight drain and repeat wake tests. |
-| Deep sleep | ❌ Unavailable | This kernel exposes only s2idle. | Deferred pending stable platform suspend support. |
-| Restart and shutdown | ✅ Working | Both tested from GNOME. | No change planned. |
+</details>
+
+<details>
+<summary><strong>Sensors and feedback</strong> — Rotation, ambient light, cover and vibration</summary>
+
+| Component | Beta 1 | Test results and plans |
+|---|---|---|
+| **Accelerometer · ST LIS2HH12** | 🟢 Working | GNOME rotates the desktop using the corrected sensor axes. A tablet-mode service keeps rotation available. *Watch for the rotation toggle disappearing during long sessions.* |
+| **Ambient light · Capella CM3323** | 🟡 Partial | Responds to light, but brightness changes were inconsistent. Automatic brightness defaults to off. *Tune the response before enabling it by default.* |
+| **Magnetic cover · Hall sensor** | 🟡 Partial | The driver reports cover events. GNOME has no configured cover action in this image. *Explore native lid actions in GNOME.* |
+| **Vibration motor** | 🟡 Partial | A test pulse worked through the regulator driver. GNOME notifications do not trigger vibration. *Explore native desktop feedback support.* |
+
+</details>
+
+<details>
+<summary><strong>Power and sleep</strong> — Charging, screen wake and suspend</summary>
+
+| Component | Beta 1 | Test results and plans |
+|---|---|---|
+| **Battery gauge · SM5703** | 🟢 Working | GNOME shows battery percentage and charging status. The board specifies 7,300 mAh design capacity. Actual capacity depends on battery condition. |
+| **Wall charging · SM5703** | 🟢 Working | Stable charging observed with a 5 V / 2 A adapter while awake or screen-locked. *Repeat over longer charging sessions.* |
+| **Charging from a PC** | 🟡 Partial | A USB port may supply less power than the running tablet consumes. Battery level can fall under load. *Measure across different ports and loads.* |
+| **Power button** | 🟢 Working | On battery it requests light sleep. On external power it locks and blanks the screen so charging can continue. |
+| **Screen wake** | 🟡 Partial | Home and Power wake the blank display. Touch wake is unreliable. Automatic idle blanking is disabled. *Investigate touch wake.* |
+| **Light sleep · s2idle** | 🟡 Partial | Short suspend and resume worked. Charging pauses during real suspend. Overnight battery drain is unknown. *Measure overnight drain and repeat wake tests.* |
+| **Deep sleep** | 🔴 Unavailable | This kernel exposes only s2idle. *Explore platform suspend once light sleep is reliable.* |
+| **Restart and shutdown** | 🟢 Working | Both tested from GNOME. |
+
+</details>
 
 ## Installation
+
+> [!WARNING]
+> This is a single-boot installation. It replaces **BOOT** and erases **USERDATA**, including internal shared files. The SM-T580, other board revisions and modified partition layouts are untested. The installer cannot verify board revision. **Do not flash the ZIP in TWRP.**
 
 ### 1. Prepare
 
@@ -177,15 +213,14 @@ Simulated Secondary Click is enabled in Accessibility. Automatic idle blanking i
 
 ## Roadmap
 
-- [x] Boot from internal storage and complete first-run account creation.
-- [x] Integrate rotation, tablet buttons, removable storage and audio switching into GNOME.
-- [x] Enable both cameras and verify hardware H.264 decoding outside Chromium.
-- [ ] Measure overnight standby drain and check charging across longer sessions.
-- [ ] Investigate rear autofocus and improve camera support in browser apps.
-- [ ] Evaluate hardware decoding in Chromium and wired headset microphone detection.
-- [ ] Document a reproducible build and collect results from more devices.
+The long-term goal is full hardware support. Priorities reflect what most affects daily use. There are no fixed release dates.
 
-These are investigation priorities, with no release dates. LTE and GPS are outside the current scope.
+| Stage | Focus |
+|---|---|
+| **Delivered in Beta 1** | Internal boot, first-run setup, a touch-friendly GNOME desktop, wireless networking, audio, cameras and removable storage. |
+| **Next** | Measure standby drain, improve charging and wake behavior, and check long sessions for rotation or Bluetooth issues. |
+| **After that** | Improve autofocus, browser video and headset input. Document a repeatable build and test more tablets. |
+| **Longer term** | Bring up **LTE and GPS**, starting with SIM detection, mobile data and satellite positioning. Explore deep sleep, safe flashlight operation, cover actions and vibration feedback. |
 
 ## Maintenance
 

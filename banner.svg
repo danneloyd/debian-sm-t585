@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 244" width="1080" height="244" role="img" aria-labelledby="title">
+<title id="title">Debian 13 on the Galaxy Tab A 10.1 — SM-T585, GNOME 48, Beta 1</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#16142f"/><stop offset="1" stop-color="#3d255c"/></linearGradient>
+ <linearGradient id="sky" x2=".7" y2="1"><stop stop-color="#47358a"/><stop offset=".58" stop-color="#ed537e"/><stop offset="1" stop-color="#ffc89e"/></linearGradient>
+ <clipPath id="frame"><rect width="1080" height="244" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+ <rect width="1080" height="244" fill="url(#bg)"/>
+ <g fill="none" stroke="#ccadef" opacity=".16" stroke-width="1.5">
+ <circle cx="850" cy="210" r="160"/>
+ <circle cx="850" cy="210" r="195"/>
+ <circle cx="850" cy="210" r="230"/>
+ <circle cx="850" cy="210" r="265"/>
+ <circle cx="850" cy="210" r="300"/>
+ <circle cx="850" cy="210" r="335"/>
+ </g>
+ <g font-family="DejaVu Sans,Arial,sans-serif" fill="#ffffff">
+ <text x="54" y="61" fill="#ff9fbf" font-size="18" font-weight="bold" letter-spacing="3">DEBIAN 13   /   GNOME 48</text>
+ <text x="50" y="134" font-size="58" font-weight="bold" letter-spacing="-2">Galaxy Tab A 10.1</text>
+ <text x="54" y="190" font-size="23" fill="#d9d4f1">SM-T585   ·   ARM64   ·   Beta 1</text>
+ </g>
+ <g transform="translate(686 18)">
+ <rect width="330" height="208" rx="17" fill="#0c0a19" stroke="#ada5ca" stroke-width="2"/>
+ <circle cx="10" cy="104" r="3" fill="#595474"/>
+ <rect x="315" y="87" width="9" height="34" rx="4.5" stroke="#867fa2" fill="none"/>
+ <path fill="url(#sky)" d="M21 14h288v180H21z"/>
+ <circle cx="223" cy="90" r="30" fill="#ffe4bd"/>
+ <path d="M21 135L92 72l47 44 31-20 62 37 77-46v107H21z" fill="#863772"/>
+ <path d="M21 126l61 20 53-30 65 34 61-28 48 13v59H21z" fill="#492d71"/>
+ <path d="M21 165q76-32 145 0t143-14v43H21z" fill="#251e50"/>
+ </g>
+</g>
+</svg>
