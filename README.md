@@ -1,4 +1,4 @@
-![Debian 13 with GNOME 48 on the Samsung Galaxy Tab A 10.1 SM-T585, ARM64 Beta 1](banner.svg)
+![Debian 13 with Linux 7.3.8 and GNOME 48 on the Samsung Galaxy Tab A 10.1 SM-T585, ARM64 Beta 1](banner.svg)
 
 <p align="center">
   <a href="https://github.com/danneloyd/debian-sm-t585/releases/tag/beta-1"><strong>Download Beta 1</strong></a> &nbsp; · &nbsp;
@@ -218,3 +218,5 @@ Use Debian updates for apps. Keep the supplied kernel and boot files together. R
 Thanks to everyone who made this independent port possible.
 
 [Build notes and source archives](SOURCES.md)
+
+[Debian Open Use Logo](https://www.debian.org/logos/) © 1999 Software in the Public Interest, Inc. · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
