@@ -15,6 +15,12 @@
 
 Thank you to the Exynos7870, Galaxy Tab A, Debian, GNOME and Linux graphics contributors. The SM-T585 port and test results are specific to this project.
 
+## Battery aging reference
+
+The Exynos7870 LineageOS source includes a cycle based battery aging table for the SM-T585 board: 4.30 V through 199 reported cycles, 4.28 V from 200, 4.26 V from 250, 4.24 V from 300 and 4.19 V from 1000 cycles. See the [board battery data](https://github.com/Exynos7870-labs/android_kernel_samsung_exynos7870/blob/b8027e71ae0ca89719bb9a5fdc23956a9daaf2b4/arch/arm64/boot/dts/exynos7870-gtaxllte_eur_open_battery_05.dtsi#L212-L217) and [Samsung battery aging implementation](https://github.com/Exynos7870-labs/android_kernel_samsung_exynos7870/blob/b8027e71ae0ca89719bb9a5fdc23956a9daaf2b4/drivers/battery_v2/sec_battery.c#L5924-L5935).
+
+This source was inspected as a reference and has not been ported into this Debian kernel. Beta 1.1.1 uses fixed input current limits by supply type and a 4.19 V battery regulation ceiling. It does not read or store battery cycle count. Treat the upstream table as a reference, not as evidence that Debian adapts charging to battery age.
+
 ## What is archived
 
 - **SM-T585-Beta1.1.1-kernel-uboot.tar.gz** in Releases contains the modified Linux and U-Boot source trees from the build VM. The automatic GitHub source ZIP contains only this repository. [Source archive SHA-256](SM-T585-Beta1.1.1-kernel-uboot.tar.gz.sha256).

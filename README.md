@@ -54,7 +54,7 @@ Run **Debian 13 with GNOME** directly on the Samsung Galaxy Tab A 10.1 (2016).
 | Ambient light sensor | 🟢 Working |
 | Magnetic cover sensor | 🟢 Working |
 | Vibration | 🟢 Working |
-| Battery Management System | 🟡 Partial (Temporarily Limited to Safe Levels) |
+| Battery Management System | 🟡 Partial (Fixed current limits and 4.19 V ceiling; no cycle based profiles) |
 | Battery gauge | 🟢 Working |
 | AC charging | 🟢 Working |
 | Charging from PC | 🟢 Working |
@@ -174,9 +174,10 @@ Use Debian updates for apps. Keep the supplied kernel and boot files together. R
 | [Exynos7870 mainline U-Boot](https://gitlab.com/exynos7870-mainline/u-boot/-/tree/7995bf8dea2d5b3eb7fcb836636f4773924ec35d) | Bootloader base. Commit `7995bf8dea2d5b3eb7fcb836636f4773924ec35d`. |
 | [Ezmanw / Mobian-T580](https://github.com/Ezmanw/Mobian-T580/tree/370d2ca1aeaef0e44145ff7a304579df50b7e799) | Reference for the Wi-Fi model, board bring-up and boot flow. Its partition instructions do not apply to this port. |
 | [followmsi / Samsung Exynos7870 kernel](https://github.com/followmsi/android_kernel_samsung_exynos7870/tree/cf2c45365dd90d5c535b235a188856685027e1f8/arch/arm64/boot/dts) | Samsung downstream board references, including European LTE hardware. |
+| [Samsung Exynos7870 LineageOS kernel](https://github.com/Exynos7870-labs/android_kernel_samsung_exynos7870/tree/b8027e71ae0ca89719bb9a5fdc23956a9daaf2b4) | Reference for SM-T585 battery cycle aging profiles. Studied for future work; its adaptive profiles are not implemented in Debian. |
 | [Debian firmware-atheros](https://packages.debian.org/trixie/firmware-atheros) and [wireless-regdb](https://packages.debian.org/trixie/wireless-regdb) | QCA9377 Wi-Fi, Bluetooth firmware and wireless regulatory data. See [firmware notices](port/firmware-atheros.copyright). |
 
-Thanks to everyone who made this independent port possible.
+Thanks to the Exynos7870 LineageOS kernel contributors for the battery aging profile reference, and to everyone who made this independent port possible.
 
 [Build notes and source archives](SOURCES.md)
 
