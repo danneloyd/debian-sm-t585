@@ -15,18 +15,16 @@ def activate(app):
         g=Adw.PreferencesGroup(title=title)
         page.add(g)
         return g
-    def row(g,title,subtitle=''):
-        r=Adw.SwitchRow(title=title,subtitle=subtitle)
-        g.add(r)
-        return r
-    def bind(g,title,schema,key,subtitle=''):
-        pref=Gio.Settings.new(schema)
-        pref.bind(key,row(g,title,subtitle),'active',Gio.SettingsBindFlags.DEFAULT)
+    prefs = Gio.Settings.new('org.t585.Tablet')
+    def bind(group, title, key, subtitle=''):
+        row = Adw.SwitchRow(title=title, subtitle=subtitle)
+        group.add(row)
+        prefs.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT)
     g=group('Vibration')
-    bind(g,'On-screen keyboard','org.t585.Tablet','keyboard')
-    bind(g,'Notification banners','org.t585.Tablet','notifications')
+    bind(g,'On-screen keyboard','keyboard')
+    bind(g,'Notification banners','notifications')
     g=group('Magnetic cover')
-    bind(g,'React to cover','org.t585.Tablet','cover','Close to suspend on battery or lock while plugged in')
+    bind(g,'React to cover','cover','Close to suspend on battery or lock while plugged in')
     win.present()
 app.connect('activate',activate)
 app.run()

@@ -16,5 +16,8 @@ data=struct.pack('<HHII',2,6,0,0)+addr+d[4:]
 out=Path('/lib/firmware/updates/qca')/src.name
 out.parent.mkdir(parents=True,exist_ok=True)
 tmp=out.with_suffix('.tmp')
-tmp.write_bytes(b'\x02'+len(data).to_bytes(3,'little')+data)
+payload = b'\x02' + len(data).to_bytes(3, 'little') + data
+if out.is_file() and out.read_bytes() == payload:
+    raise SystemExit(0)
+tmp.write_bytes(payload)
 os.replace(tmp,out)
