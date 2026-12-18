@@ -1,12 +1,6 @@
-## What's new in Beta 1.1.1
+## Beta 1.1.2 prerelease
 
-- **Flashlight** is available in Quick Settings on battery, USB and wall power. The one-minute timeout is gone. Switch it off after use.
-- **Automatic brightness** uses the standard GNOME service. Enable it in Settings → Power if you want it.
-- **Disk Usage Analyzer** (Baobab) is included.
-
-Charging behavior is unchanged. Press Power while plugged in to blank the screen and keep charging. Suspend pauses charging.
-
-The flashlight was tested on the SM-T585 rev06. The new installer passed offline verification. A fresh installation of this release has not yet been tested.
+Based on Beta 1.1.1. This build consolidates GNOME and camera defaults, removes build logs, and simplifies Tablet Settings, camera rotation, Bluetooth firmware preparation and tablet mode reporting. The kernel and charging behavior are unchanged. The installer is checked offline. This build has not yet been tested on the tablet.
 
 ## Installation
 
@@ -26,7 +20,7 @@ The flashlight was tested on the SM-T585 rev06. The new installer passed offline
 [Download recovery image (.img)](https://xdaforums.com/attachments/twrp-3-7-0_9-0-gtaxllte_13-_unofficial-20250312-b2-img.6206645/) · [Download Odin package (.tar)](https://xdaforums.com/attachments/twrp-3-7-0_9-0-gtaxllte_13-_unofficial-20250312-b2-tar.6206643/)
 
 1. **Prepare the tablet.** Charge it to at least 50%. You need an unlocked bootloader and working TWRP recovery.
-2. **Prepare the PC.** Install [Python 3](https://www.python.org/downloads/). Download [the Beta 1.1.1 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1.1.1/SM-T585-Debian13-GNOME-Beta1.1.1.zip) and extract it on your PC. **Do not flash the ZIP in TWRP.**
+2. **Prepare the PC.** Install [Python 3](https://www.python.org/downloads/). Download [the Beta 1.1.2 ZIP](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1.1.2/SM-T585-Debian13-GNOME-Beta1.1.2.zip) and extract it on your PC. **Do not flash the ZIP in TWRP.**
 3. **Set up ADB.** Download and extract [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools). On Windows, copy the files inside `platform-tools` into the folder containing `install.py` so that `adb.exe` is next to it. On Linux, make sure `adb` is on your PATH.
 4. **Connect the tablet.** Boot into TWRP and stay on its main screen. Connect the tablet to your PC with a USB data cable. Disconnect other Android devices.
 5. **Start the installer.** On the PC, open a terminal in the folder containing `install.py`. On Windows 11, right-click an empty area in that folder and choose **Open in Terminal**. Run the command below only when ready to erase. After the checks, installation starts **without another prompt**.
@@ -41,8 +35,4 @@ If `python` is not found, replace it with `py -3` on Windows or `python3` on Lin
 
 If installation fails, stay in TWRP and save the error message. See [troubleshooting](https://github.com/danneloyd/debian-sm-t585#troubleshooting).
 
-[SHA-256](https://github.com/danneloyd/debian-sm-t585/blob/beta-1.1.1/SM-T585-Debian13-GNOME-Beta1.1.1.zip.sha256) · [Hardware status](https://github.com/danneloyd/debian-sm-t585#hardware-status)
-
-### For developers
-
-`SM-T585-Beta1.1.1-kernel-uboot.tar.gz` contains the modified **Linux 7.3.8 kernel and U-Boot source trees**. You can skip it when installing Debian. GitHub’s automatic **Source code** downloads do not contain the tablet image. See the [build notes](https://github.com/danneloyd/debian-sm-t585/blob/beta-1.1.1/SOURCES.md).
+The matching SHA-256 file is attached below. Developers can use the [unchanged Beta 1.1.1 kernel and U-Boot sources](https://github.com/danneloyd/debian-sm-t585/releases/download/beta-1.1.1/SM-T585-Beta1.1.1-kernel-uboot.tar.gz).
